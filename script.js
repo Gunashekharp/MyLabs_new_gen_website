@@ -2,7 +2,23 @@
    Mylab Trivitron — HTML + Lenis + GSAP Workflow
    ======================================================== */
 
-gsap.registerPlugin(ScrollTrigger);
+// #region agent log
+fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId:'run2',hypothesisId:'H6',location:'script.js:bootstrap',message:'Script bootstrap reached',data:{href:window.location.href,userAgent:navigator.userAgent.slice(0,120)},timestamp:Date.now()})}).catch(()=>{});
+// #endregion
+
+window.addEventListener('error', (event) => {
+  // #region agent log
+  fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId:'run2',hypothesisId:'H7',location:'script.js:window.onerror',message:'Unhandled runtime error observed',data:{message:event.message || '',source:event.filename || '',line:event.lineno || 0,column:event.colno || 0},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
+}, { once: true });
+
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+} else {
+  // #region agent log
+  fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId:'run2',hypothesisId:'H8',location:'script.js:bootstrap:deps',message:'GSAP dependency missing at bootstrap',data:{hasGsap:Boolean(window.gsap),hasScrollTrigger:Boolean(window.ScrollTrigger)},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
+}
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isCoarsePointer = () =>
@@ -11,6 +27,39 @@ const isCoarsePointer = () =>
   navigator.maxTouchPoints > 0;
 const isMobileViewport = () => window.matchMedia('(max-width: 768px)').matches;
 const shouldToneDownMotion = () => prefersReducedMotion() || isCoarsePointer() || isMobileViewport();
+
+// ─── Runtime security audit telemetry (debug mode) ───
+function initSecurityRuntimeAudit(runId = 'run1') {
+  const cspMeta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  const allScripts = Array.from(document.querySelectorAll('script[src]'));
+  const externalScripts = allScripts.filter((script) => /^https?:\/\//i.test(script.src));
+  const scriptsMissingIntegrity = externalScripts.filter((script) => !script.integrity);
+  const linksNewTab = Array.from(document.querySelectorAll('a[target="_blank"]'));
+  const linksMissingNoopener = linksNewTab.filter((link) => {
+    const rel = (link.getAttribute('rel') || '').toLowerCase();
+    return !rel.includes('noopener') || !rel.includes('noreferrer');
+  });
+  const insecureResources = [
+    ...Array.from(document.querySelectorAll('script[src], link[href], img[src], video source[src]')).map((el) => el.getAttribute('src') || el.getAttribute('href') || ''),
+  ].filter((value) => /^http:\/\//i.test(value));
+  const insecureForms = Array.from(document.querySelectorAll('form[action]')).filter((form) => /^http:\/\//i.test(form.getAttribute('action') || ''));
+
+  // #region agent log
+  fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId,hypothesisId:'H1',location:'script.js:initSecurityRuntimeAudit:csp',message:'CSP meta presence check',data:{hasCspMeta:Boolean(cspMeta),cspLength:cspMeta?.getAttribute('content')?.length || 0},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
+  // #region agent log
+  fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId,hypothesisId:'H2',location:'script.js:initSecurityRuntimeAudit:scripts',message:'External script integrity audit',data:{externalScriptCount:externalScripts.length,missingIntegrityCount:scriptsMissingIntegrity.length,missingIntegritySources:scriptsMissingIntegrity.slice(0,5).map((script)=>script.src)},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
+  // #region agent log
+  fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId,hypothesisId:'H3',location:'script.js:initSecurityRuntimeAudit:links',message:'Target blank rel audit',data:{targetBlankCount:linksNewTab.length,missingNoopenerCount:linksMissingNoopener.length,missingNoopenerHrefs:linksMissingNoopener.slice(0,5).map((link)=>link.getAttribute('href') || '')},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
+  // #region agent log
+  fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId,hypothesisId:'H4',location:'script.js:initSecurityRuntimeAudit:transport',message:'Insecure resource transport audit',data:{insecureResourceCount:insecureResources.length,insecureResources:insecureResources.slice(0,5)},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
+  // #region agent log
+  fetch('http://127.0.0.1:7858/ingest/09b30e6e-6f97-4e99-a5a6-f3c50f2e90ad',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'72d338'},body:JSON.stringify({sessionId:'72d338',runId,hypothesisId:'H5',location:'script.js:initSecurityRuntimeAudit:forms',message:'Form action security audit',data:{insecureFormActionCount:insecureForms.length,insecureFormActions:insecureForms.slice(0,3).map((form)=>form.getAttribute('action') || '')},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
+}
 
 // ─── Lenis Smooth Scroll + GSAP Sync ────────────────
 const lenis = new Lenis({
@@ -1138,6 +1187,7 @@ function initSmoothAnchors() {
 
 // ─── Initialize Everything ──────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  initSecurityRuntimeAudit('run1');
   runPreloader();
   initHeroVideo();
   initHeroHeadlineRotate();

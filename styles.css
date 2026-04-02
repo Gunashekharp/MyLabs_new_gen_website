@@ -26,9 +26,9 @@
   --hero-accent-hover: #1cc4be;
   --hero-accent-glow: rgba(0, 174, 169, 0.35);
 
-  --font-primary: 'Montserrat', system-ui, sans-serif;
-  --font-body: 'Montserrat', system-ui, sans-serif;
-  --font-hero: 'Montserrat', system-ui, sans-serif;
+  --font-primary: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-hero: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -531,12 +531,12 @@ img {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 4.5rem);
-  align-items: center;
+  align-items: end;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding-bottom: 1.5rem;
-  align-self: center;
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+  align-self: end;
 }
 
 .hero__copy {
@@ -547,20 +547,24 @@ img {
   align-items: flex-start;
 }
 
+/* Only the active slide contributes height; otherwise the row matches the tallest slide
+   and shorter copy leaves a large gap above dots + CTA. */
 .hero__slides {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   width: 100%;
   min-height: 0;
   margin-bottom: 0;
 }
 
 .hero__slide {
-  grid-row: 1;
-  grid-column: 1;
-  align-self: start;
+  width: 100%;
   min-width: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
@@ -573,6 +577,9 @@ img {
 }
 
 .hero__slide.is-active {
+  position: relative;
+  left: auto;
+  top: auto;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -581,14 +588,12 @@ img {
 }
 
 .hero__slides-nav {
-  grid-row: 2;
-  grid-column: 1;
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 1.25rem;
-  justify-self: start;
+  margin-top: 0.85rem;
 }
 
 .hero__slides-dot {
@@ -654,7 +659,7 @@ img {
   font-weight: 600;
   padding: 1rem 1.75rem;
   border-radius: 999px;
-  margin-top: 1.75rem;
+  margin-top: 0.95rem;
   transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s, background 0.25s;
 }
 
@@ -714,7 +719,7 @@ img {
     width: 100%;
     max-width: 22rem;
     justify-content: center;
-    margin-top: 1.35rem;
+    margin-top: 0.85rem;
     padding: 0.95rem 1.5rem;
   }
 }
@@ -772,7 +777,7 @@ img {
   display: flex;
   align-items: center;
   gap: 2rem;
-  max-width: 1400px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
@@ -1137,10 +1142,10 @@ img {
 
 .solution-showcase__tabbar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   flex-wrap: nowrap;
   gap: 10px;
-  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem) 0;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
   background: linear-gradient(180deg, rgba(0, 174, 169, 0.07) 0%, rgba(25, 134, 194, 0.05) 40%, #ffffff 100%);
 }
 
@@ -1163,10 +1168,10 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding: 0.9rem 1.35rem 1.05rem;
+  padding: 0.9rem 1.35rem;
   min-height: 3rem;
   background: #ffffff;
-  border-radius: 18px 18px 0 0;
+  border-radius: 999px;
   color: #0f172a;
   font-weight: 700;
   font-size: clamp(0.8rem, 1.5vw, 0.95rem);
@@ -1198,15 +1203,14 @@ img {
 
 .solution-showcase__tab--mute {
   min-width: 0;
-  padding: 0.65rem 1rem 0.75rem;
+  padding: 0.65rem 1rem;
   min-height: 2.85rem;
-  border-radius: 14px 14px 0 0;
+  border-radius: 999px;
   background: var(--tab-accent, #c81e2c);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 2px;
   font-weight: 600;
   font-size: clamp(0.72rem, 1.35vw, 0.85rem);
   letter-spacing: -0.01em;
@@ -6147,7 +6151,6 @@ img {
     scrollbar-width: none;
     flex-wrap: nowrap;
     scroll-snap-type: x proximity;
-    padding-bottom: 4px;
   }
 
   .solution-showcase__tabbar::-webkit-scrollbar {
@@ -6969,12 +6972,12 @@ img {
   }
 
   .solution-showcase__tab--active {
-    padding: 0.7rem 1rem 0.85rem;
+    padding: 0.7rem 1rem;
     font-size: 0.78rem;
   }
 
   .solution-showcase__tab--mute {
-    padding: 0.55rem 0.8rem 0.65rem;
+    padding: 0.55rem 0.8rem;
     font-size: 0.7rem;
   }
 
