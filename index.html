@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=49">
+  <link rel="stylesheet" href="styles.css?v=67">
 </head>
 <body>
 
@@ -39,19 +39,21 @@
     <nav class="nav" id="nav">
       <div class="nav__inner">
         <div class="nav__left">
-          <a href="#hero" class="nav__link" data-magnetic>Home</a>
-          <a href="#products" class="nav__link" data-magnetic>Products</a>
+          <a href="#hero" class="nav__link">Home</a>
+          <a href="#products" class="nav__link">Products</a>
         </div>
-        <a href="#hero" class="nav__brand" data-magnetic>
+        <a href="#hero" class="nav__brand">
           <img src="Mylab-Trivitron---Logo---Favicon-removebg-preview.png" alt="" class="nav__brand-logo">
           <span class="nav__brand-text">Mylab Trivitron</span>
         </a>
-        <div class="nav__right">
-          <a href="#about" class="nav__link" data-magnetic>About Us</a>
-          <a href="#partnership" class="nav__link" data-magnetic>Partnership</a>
-          <a href="#contact" class="nav__link" data-magnetic>Contact Us</a>
+          <div class="nav__right">
+          <div class="nav__link-group" role="presentation">
+            <a href="#about" class="nav__link">About Us</a>
+            <a href="#partnership" class="nav__link">Partnership</a>
+            <a href="#contact" class="nav__link">Contact Us</a>
+          </div>
         </div>
-        <button type="button" class="nav__menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" data-magnetic>
+        <button type="button" class="nav__menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
@@ -64,12 +66,16 @@
     <div class="mobile-menu__inner">
       <a href="#hero" class="mobile-menu__link">Home</a>
       <a href="#products" class="mobile-menu__link">Products</a>
-      <a href="#about" class="mobile-menu__link">About Us</a>
-      <a href="#partnership" class="mobile-menu__link">Partnership &amp; JV</a>
-      <a href="#contact" class="mobile-menu__link">Contact Us</a>
+      <div class="mobile-menu__link-row" role="presentation">
+        <a href="#about" class="mobile-menu__link mobile-menu__link--half">About Us</a>
+        <a href="#partnership" class="mobile-menu__link mobile-menu__link--half">Partnership</a>
+      </div>
+      <div class="mobile-menu__link-row" role="presentation">
+        <a href="#contact" class="mobile-menu__link mobile-menu__link--half">Contact Us</a>
+        <a href="#team" class="mobile-menu__link mobile-menu__link--half">Leadership</a>
+      </div>
       <a href="#products" class="mobile-menu__link">Solutions</a>
       <a href="#differentiators" class="mobile-menu__link">Why Us</a>
-      <a href="#team" class="mobile-menu__link">Leadership</a>
     </div>
   </div>
 
@@ -112,7 +118,7 @@
 
     <div class="hero__layout">
       <div class="hero__copy">
-        <div class="hero__slides" data-hero-slides data-hero-animate>
+        <div class="hero__slides" data-hero-slides>
     
           <div class="hero__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2">
             <h1 class="hero__headline">
@@ -141,7 +147,7 @@
     
         </div>
     
-        <a href="#contact" class="hero__cta hero__cta--primary" data-hero-animate data-magnetic>
+        <a href="#contact" class="hero__cta hero__cta--primary" data-hero-animate>
           <span>Book a demo</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M7 17L17 7M17 7H7M17 7V17"
@@ -177,6 +183,39 @@
     </div>
   </section>
 
+  <!-- NEWS BANNER → Partnership & JV (reveals after scroll; sticky below nav) -->
+  <a href="#partnership" class="news-banner" id="news-banner" aria-label="Jump to Partnership and joint venture section" data-news-banner>
+    <span class="news-banner__bg" aria-hidden="true">
+      <span class="news-banner__gradient"></span>
+      <span class="news-banner__mesh"></span>
+      <span class="news-banner__orb news-banner__orb--1"></span>
+      <span class="news-banner__orb news-banner__orb--2"></span>
+      <span class="news-banner__orb news-banner__orb--3"></span>
+    </span>
+    <span class="news-banner__shine" aria-hidden="true"></span>
+    <span class="news-banner__inner">
+      <span class="news-banner__lead">
+        <span class="news-banner__pill">News</span>
+        <span class="news-banner__title-stack">
+          <span class="news-banner__headline">Joint venture spotlight</span>
+          <span class="news-banner__sub">Mylab × Trivitron — partnership story below</span>
+        </span>
+      </span>
+      <span class="news-banner__ticker" aria-hidden="true">
+        <span class="news-banner__track" data-marquee>
+          <span class="news-banner__tick">Mylab × Trivitron joint venture — Innovation engines united for national-scale diagnostics — </span>
+          <span class="news-banner__tick">Mylab × Trivitron joint venture — Innovation engines united for national-scale diagnostics — </span>
+        </span>
+      </span>
+      <span class="news-banner__cta">
+        <span class="news-banner__cta-label">View partnership</span>
+        <svg class="news-banner__cta-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </span>
+  </a>
+
   <!-- ==================== PRODUCTS (tabbed Product and Solution) ==================== -->
   <section class="solution-showcase" id="products" aria-label="Products and solutions">
     <div class="solution-showcase__bg" aria-hidden="true">
@@ -194,16 +233,16 @@
 
       <div class="solution-showcase__card">
         <div class="solution-showcase__tabbar" role="tablist" aria-label="Product categories">
-          <button type="button" class="solution-showcase__tab solution-showcase__tab--active" role="tab" aria-selected="true" aria-controls="solution-panel-1" id="solution-tab-1" data-tab="0" data-magnetic style="--tab-accent:#00aea9;">
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--lead solution-showcase__tab--accent-light solution-showcase__tab--active" role="tab" aria-selected="true" aria-controls="solution-panel-1" id="solution-tab-1" data-tab="0" style="--tab-accent:#ffffff;">
             <span class="solution-showcase__tab-label">Blood screening</span>
           </button>
-          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-2" id="solution-tab-2" data-tab="1" data-magnetic style="--tab-accent:#1986c2;">
-            <span class="solution-showcase__tab-label">TB</span>
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-2" id="solution-tab-2" data-tab="1" style="--tab-accent:#00aea9;">
+            <span class="solution-showcase__tab-label">TB program</span>
           </button>
-          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-3" id="solution-tab-3" data-tab="2" data-magnetic style="--tab-accent:#126fa0;">
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-3" id="solution-tab-3" data-tab="2" style="--tab-accent:#1986c2;">
             <span class="solution-showcase__tab-label">Compact DX</span>
           </button>
-          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-4" id="solution-tab-4" data-tab="3" data-magnetic style="--tab-accent:#303030;">
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-4" id="solution-tab-4" data-tab="3" style="--tab-accent:#303030;">
             <span class="solution-showcase__tab-label">Compact XL</span>
           </button>
         </div>
@@ -213,8 +252,8 @@
             <div class="solution-showcase__copy solution-showcase__copy--product">
               <span class="product-showcase__badge">Molecular diagnostics · Blood screening</span>
               <h3 class="product-showcase__title">Blood Screening</h3>
-              <p class="product-showcase__desc">Ensuring blood safety with NATSpert® nucleic acid testing (NAT) technology. Highly sensitive screening that detects HIV, Hepatitis B, and Hepatitis C to reduce transfusion-transmitted infections (TTIs).</p>
-              <a href="https://mylabglobal.com/diagnostic/molecular/blood-screening/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+              <p class="product-showcase__desc">Ensuring blood safety with NATSpert® nucleic acid testing technology. Highly sensitive screening that detects HIV, Hepatitis B, and Hepatitis C to reduce transfusion-transmitted infections (TTIs).</p>
+              <a href="https://mylabglobal.com/diagnostic/molecular/blood-screening/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta">
                 Learn more
                 <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
               </a>
@@ -241,7 +280,7 @@
               <span class="product-showcase__badge">Global programs · End TB</span>
               <h3 class="product-showcase__title">Tuberculosis Program</h3>
               <p class="product-showcase__desc">End-to-end TB solutions spanning screening, molecular detection, and prevention. Built to support faster identification, stronger program response, and more cost-effective diagnostics delivery.</p>
-              <a href="https://mylabglobal.com/global-programs/tb-program/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+              <a href="https://mylabglobal.com/global-programs/tb-program/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta">
                 Learn more
                 <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
               </a>
@@ -268,7 +307,7 @@
               <span class="product-showcase__badge">Instrumentation · Fully-automated</span>
               <h3 class="product-showcase__title">Compact DX<sup class="product-showcase__reg">®</sup></h3>
               <p class="product-showcase__desc">Complete walkaway sample-to-report automation system. Fully automated molecular diagnostics platform delivering end-to-end processing from sample input to final report with minimal manual intervention.</p>
-              <a href="https://mylabglobal.com/instrument/compact-dx/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+              <a href="https://mylabglobal.com/instrument/compact-dx/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta">
                 Learn more
                 <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
               </a>
@@ -295,7 +334,7 @@
               <span class="product-showcase__badge">Instrumentation · Semi-automated</span>
               <h3 class="product-showcase__title">Compact XL<sup class="product-showcase__reg">®</sup></h3>
               <p class="product-showcase__desc">Powerful sample-to-PCR ready molecular automation system. Automates sample handling to RT-PCR tube preparation using magnetic bead-based extraction. Processes up to 32 samples with zero cross-contamination.</p>
-              <a href="https://mylabglobal.com/instrument/compact-xl/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+              <a href="https://mylabglobal.com/instrument/compact-xl/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta">
                 Learn more
                 <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
               </a>
@@ -546,68 +585,40 @@
     </div>
   </section>
 
-  <!-- ==================== MARQUEE ==================== -->
-  <section class="marquee">
-    <div class="marquee__bg" aria-hidden="true">
-      <div class="marquee__gradient"></div>
-      <div class="marquee__orb marquee__orb--1"></div>
-      <div class="marquee__orb marquee__orb--2"></div>
-      <div class="marquee__lines"></div>
-    </div>
-    <div class="marquee__track" data-marquee>
-      <span>Molecular Diagnostics &mdash;</span>
-      <span>Point-of-Care Testing &mdash;</span>
-      <span>Infectious Disease &mdash;</span>
-      <span>Genomics &mdash;</span>
-      <span>Blood Screening &mdash;</span>
-      <span>Instrumentation &mdash;</span>
-      <span>Molecular Diagnostics &mdash;</span>
-      <span>Point-of-Care Testing &mdash;</span>
-      <span>Infectious Disease &mdash;</span>
-      <span>Genomics &mdash;</span>
-      <span>Blood Screening &mdash;</span>
-      <span>Instrumentation &mdash;</span>
-    </div>
-  </section>
-
   <!-- ==================== ABOUT — Cinematic scroll story (Nexus-style cards) ==================== -->
   <section class="about-cinematic" id="about" data-about-cinematic aria-label="About Us">
     <div class="about-cinematic__pin">
       <div class="about-cinematic__viewport">
 
-        <article class="about-scene about-scene--nexus about-scene--partnership" id="partnership" data-about-scene style="--scene-bg:#00aea9; --scene-bg2:#008f8a; --scene-divider:#1986c2; --scene-photo:url(&quot;assets/partnership-bg.png&quot;);">
+        <article class="about-scene about-scene--nexus about-scene--partnership" data-about-scene id="partnership" style="--scene-bg:#0d8f8a; --scene-bg2:#1578b0; --scene-divider:#303030; --scene-photo:url(&quot;https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&amp;fit=crop&amp;w=1920&amp;q=80&quot;);">
           <div class="about-scene__bg" aria-hidden="true">
             <div class="about-scene__bg-inner">
               <div class="about-scene__bg-photo"></div>
             </div>
-            <div class="about-scene__bg-mesh"></div>
+            <div class="about-scene__bg-mesh about-scene__bg-mesh--blue"></div>
             <div class="about-scene__bg-ornaments">
-              <span class="about-orn about-orn--ring"></span>
-              <span class="about-orn about-orn--grid"></span>
-              <span class="about-orn about-orn--arc"></span>
+              <span class="about-orn about-orn--ring about-orn--blur"></span>
+              <span class="about-orn about-orn--hex"></span>
             </div>
           </div>
           <svg class="about-scene__divider" style="color: var(--scene-divider)" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <path class="about-scene__divider-path" fill="currentColor" d="M0,96 C220,40 440,120 720,72 C920,36 1120,100 1320,64 C1380,52 1400,56 1440,48 L1440,160 L0,160 Z"/>
+            <path class="about-scene__divider-path" fill="currentColor" d="M0,88 C200,132 500,32 780,92 C960,128 1180,48 1440,80 L1440,160 L0,160 Z"/>
           </svg>
           <div class="about-scene__content">
-            <p class="about-scene__chapter" data-scene-chapter>Partnership at the core</p>
             <div class="about-scene__card" data-scene-card>
               <div class="about-scene__card-grid about-scene__card-grid--partnership">
                 <div class="about-scene__card-copy">
                   <span class="about-scene__pill" data-scene-pill>Partnership &amp; JV</span>
-                  <h2 class="about-scene__headline" data-scene-headline>Strategic alliance.<br><strong>One operating company.</strong></h2>
-                  <p class="about-scene__lead">Mylab Trivitron is the joint venture uniting Mylab Discovery Solutions&apos; molecular innovation with Trivitron Healthcare&apos;s manufacturing depth and commercial footprint — designed to move from bench to bedside at national scale.</p>
-                  <ul class="about-scene__bullets">
+                  <h2 class="about-scene__headline" data-scene-headline>Strategic alliance. <strong>One operating company.</strong></h2>
+                  <p class="about-scene__lead">Mylab Trivitron is the joint venture uniting Mylab Discovery Solutions&apos; molecular innovation with Trivitron Healthcare&apos;s manufacturing depth and commercial footprint &mdash; designed to move from bench to bedside at national scale.</p>
+                  <ul class="about-scene__bullets about-scene__bullets--partnership">
                     <li data-scene-bullet>Formal JV aligning R&amp;D, regulatory, quality, and GMP pathways across both parent organizations</li>
-                    <li data-scene-bullet>One roadmap for assays, instruments, and program deployments — not siloed catalogue handoffs</li>
-                    <li data-scene-bullet>Blood safety, TB programs, and lab automation with a shared commercial, service, and training backbone</li>
-                    <li data-scene-bullet>We pursue strategic distribution, co-development, OEM, and public-sector alliances aligned with accessible diagnostics</li>
+                    <li data-scene-bullet>One roadmap for assays, instruments, and program deployments &mdash; not siloed catalogue handoffs</li>
                   </ul>
                 </div>
-                <div class="about-scene__visual about-scene__visual--jv" data-scene-visual aria-hidden="true">
+                <div class="about-scene__visual about-scene__visual--partnership" data-scene-visual aria-hidden="true">
                   <div class="about-scene__visual-frame">
-                    <img src="assets/jv-team-collaboration.png" alt="" width="1024" height="682" loading="lazy" decoding="async">
+                    <img src="assets/partnership-jv-hands.png?v=2" alt="Top-down view of a diverse professional team stacking their hands together over a wooden office table, symbolizing a joint venture and successful partnership." width="520" height="360" loading="lazy" decoding="async">
                   </div>
                 </div>
               </div>
@@ -805,7 +816,7 @@
               <p class="floating-contact__panel-lead" data-reveal>
                 From molecular diagnostics and screening programs to lab expansion and strategic partnerships, our team can help shape the right path forward.
               </p>
-              <a href="#contactFormMylabs" class="floating-contact__contact-pill" data-reveal data-magnetic>Contact Mylabs</a>
+              <a href="#contactFormMylabs" class="floating-contact__contact-pill" data-reveal>Contact Mylabs</a>
             </header>
             <form class="contact__form floating-contact__form" id="contactFormMylabs">
               <input type="hidden" name="team" value="mylabs">
@@ -827,7 +838,7 @@
                   <textarea id="mylabs-message" name="message" rows="2" placeholder="Tell us about your program, product need, or partnership objective."></textarea>
                 </div>
               </div>
-              <button type="submit" class="contact__submit floating-contact__submit" data-magnetic data-reveal>
+              <button type="submit" class="contact__submit floating-contact__submit" data-reveal>
                 <span>Send to Mylabs</span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
@@ -835,25 +846,64 @@
           </article>
 
           <article class="floating-contact__panel floating-contact__panel--digital">
-            <header class="floating-contact__cta-block">
+            <header class="floating-contact__digital-stack">
               <div class="floating-contact__brand-lockup floating-contact__brand-lockup--digital" data-reveal>
                 <img src="assets/trivitron-digital-ai-logo.png" alt="Trivitron Digital.ai" class="floating-contact__brand-logo floating-contact__brand-logo--digital" width="738" height="240" loading="lazy" decoding="async">
               </div>
               <span class="floating-contact__eyebrow" data-reveal>Contact Trivitron Digital.ai</span>
               <h3 class="floating-contact__panel-title" data-reveal>
-                Build a Smarter Lab with Our LIMS and AI Tools
+                LIMS &amp; AI tools for smarter labs
               </h3>
               <p class="floating-contact__panel-lead" data-reveal>
-                Need More? Check Out Our LIMS and AI Reporting Solutions.
+                LIMS, analytics, and AI reporting — connected workflows.
               </p>
-              <a href="https://trivitrondigital.ai/" target="_blank" rel="noopener noreferrer" class="floating-contact__contact-pill" data-reveal data-magnetic>Visit TrivitronDigitalai</a>
             </header>
+            <a href="https://trivitrondigital.ai/" target="_blank" rel="noopener noreferrer" class="floating-contact__contact-pill" data-reveal>Visit TrivitronDigital.ai</a>
           </article>
         </div>
       </div>
     </section>
 
     <footer class="floating-footer" aria-label="Site footer">
+      <div class="footer-seam" aria-hidden="true">
+        <div class="footer-seam__svg-wrap">
+          <!-- Helical DNA: 50-unit half-period → dense spiral; thick backbones + rungs; tiles every 400 for drift -->
+          <svg class="footer-seam__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 128" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+            <defs>
+              <linearGradient id="footerHelixStrandB" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1986c2" stop-opacity="0"/>
+                <stop offset="8%" stop-color="#1986c2" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#1986c2" stop-opacity="1"/>
+                <stop offset="92%" stop-color="#1986c2" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#1986c2" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="footerHelixStrandA" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00aea9" stop-opacity="0"/>
+                <stop offset="8%" stop-color="#00aea9" stop-opacity="0.95"/>
+                <stop offset="50%" stop-color="#1dd9d0" stop-opacity="1"/>
+                <stop offset="92%" stop-color="#00aea9" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#00aea9" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="footer-seam__track">
+              <g class="footer-seam__helix" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="footer-seam__backbone footer-seam__backbone--b"
+                  stroke="url(#footerHelixStrandB)" stroke-width="5.5"
+                  d="M0,64 Q25,118 50,64 Q75,10 100,64 Q125,118 150,64 Q175,10 200,64 Q225,118 250,64 Q275,10 300,64 Q325,118 350,64 Q375,10 400,64 Q425,118 450,64 Q475,10 500,64 Q525,118 550,64 Q575,10 600,64 Q625,118 650,64 Q675,10 700,64 Q725,118 750,64 Q775,10 800,64"/>
+                <path class="footer-seam__backbone footer-seam__backbone--a"
+                  stroke="url(#footerHelixStrandA)" stroke-width="5"
+                  d="M0,64 Q25,10 50,64 Q75,118 100,64 Q125,10 150,64 Q175,118 200,64 Q225,10 250,64 Q275,118 300,64 Q325,10 350,64 Q375,118 400,64 Q425,10 450,64 Q475,118 500,64 Q525,10 550,64 Q575,118 600,64 Q625,10 650,64 Q675,118 700,64 Q725,10 750,64 Q775,118 800,64"/>
+                <path class="footer-seam__rungs"
+                  stroke="#006b67" stroke-opacity="0.85" stroke-width="3.2"
+                  d="M25,37 L25,91 M75,91 L75,37 M125,37 L125,91 M175,91 L175,37 M225,37 L225,91 M275,91 L275,37 M325,37 L325,91 M375,91 L375,37 M425,37 L425,91 M475,91 L475,37 M525,37 L525,91 M575,91 L575,37 M625,37 L625,91 M675,91 L675,37 M725,37 L725,91 M775,91 L775,37"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="footer-seam__particles">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
       <div class="floating-footer__inner">
         <div class="floating-footer__col floating-footer__col--brand">
           <a href="#hero" class="floating-footer__brand-link">
@@ -890,14 +940,16 @@
             <a href="#products">Blood screening</a>
             <a href="#products">TB programs</a>
             <a href="#products">Compact DX &amp; XL</a>
-            <a href="#partnership">Public health &amp; programs</a>
+            <a href="#products">Public health &amp; programs</a>
           </nav>
         </div>
         <div class="floating-footer__col">
           <h4 class="floating-footer__heading">Company</h4>
           <nav class="floating-footer__nav" aria-label="Company">
-            <a href="#about">About us</a>
-            <a href="#partnership">Partnership &amp; JV</a>
+            <div class="floating-footer__nav-row" role="presentation">
+              <a href="#about">About us</a>
+              <a href="#contact">Contact us</a>
+            </div>
             <a href="#team">Leadership</a>
             <a href="https://mylabglobal.com/" target="_blank" rel="noopener noreferrer">Mylab Discovery</a>
             <a href="https://www.trivitron.com/" target="_blank" rel="noopener noreferrer">Trivitron Healthcare</a>
@@ -906,7 +958,6 @@
         <div class="floating-footer__col">
           <h4 class="floating-footer__heading">Resources</h4>
           <nav class="floating-footer__nav" aria-label="Resources">
-            <a href="#contact">Contact</a>
             <a href="mailto:info@mylabtrivitron.com">info@mylabtrivitron.com</a>
             <a href="#products">Product deep-dives</a>
           </nav>
@@ -930,6 +981,6 @@
 
   <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
 
-  <script src="script.js?v=16"></script>
+  <script src="script.js?v=23"></script>
 </body>
 </html>
