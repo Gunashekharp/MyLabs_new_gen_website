@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Molecular Technology</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    overflow: hidden;
+    background: #020b1a;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  canvas { display: block; }
+  #title {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(0, 229, 255, 0.7);
+    font-size: 14px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    pointer-events: none;
+    text-shadow: 0 0 20px rgba(0,229,255,0.4);
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="title">Molecular Technology</div>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let W, H, mouse = { x: 0, y: 0 };
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+class Atom {
+  constructor(x, y, z, radius, color) {
+    this.baseX = x; this.baseY = y; this.z = z;
+    this.x = x; this.y = y;
+    this.radius = radius;
+    this.color = color;
+    this.phase = Math.random() * Math.PI * 2;
+    this.speed = 0.3 + Math.random() * 0.5;
+    this.orbitRadius = 15 + Math.random() * 25;
+  }
+  update(t) {
+    this.x = this.baseX + Math.sin(t * this.speed + this.phase) * this.orbitRadius;
+    this.y = this.baseY + Math.cos(t * this.speed * 0.7 + this.phase) * this.orbitRadius * 0.6;
+  }
+  draw() {
+    const scale = (1000 + this.z) / 1400;
+    const r = this.radius * scale;
+    const grad = ctx.createRadialGradient(this.x - r * 0.3, this.y - r * 0.3, r * 0.1, this.x, this.y, r);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.3, this.color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.85 * scale;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    const glow = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, r * 3);
+    glow.addColorStop(0, this.color.replace(')', ',0.3)').replace('rgb', 'rgba'));
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, r * 3, 0, Math.PI * 2);
+    ctx.fillStyle = glow;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+class Bond {
+  constructor(a1, a2) { this.a1 = a1; this.a2 = a2; }
+  draw() {
+    const grad = ctx.createLinearGradient(this.a1.x, this.a1.y, this.a2.x, this.a2.y);
+    grad.addColorStop(0, this.a1.color.replace(')', ',0.6)').replace('rgb', 'rgba'));
+    grad.addColorStop(1, this.a2.color.replace(')', ',0.6)').replace('rgb', 'rgba'));
+    ctx.beginPath();
+    ctx.moveTo(this.a1.x, this.a1.y);
+    ctx.lineTo(this.a2.x, this.a2.y);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.shadowColor = '#00e5ff';
+    ctx.shadowBlur = 8;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+}
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.5;
+    this.speedY = (Math.random() - 0.5) * 0.5;
+    this.opacity = Math.random() * 0.6 + 0.1;
+    this.hue = Math.random() > 0.5 ? 190 : 270;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = `hsl(${this.hue}, 100%, 70%)`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+class DNAHelix {
+  constructor(x, y, len, angle) {
+    this.x = x; this.y = y; this.len = len; this.angle = angle;
+  }
+  draw(t) {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle);
+    const step = 8, amp = 20;
+    for (let i = 0; i < this.len; i += step) {
+      const phase1 = Math.sin(i * 0.05 + t * 1.5) * amp;
+      const phase2 = Math.sin(i * 0.05 + t * 1.5 + Math.PI) * amp;
+      const alpha = 0.15 + 0.1 * Math.sin(i * 0.02 + t);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#00e5ff';
+      ctx.beginPath();
+      ctx.arc(phase1, i, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#7c4dff';
+      ctx.beginPath();
+      ctx.arc(phase2, i, 3, 0, Math.PI * 2);
+      ctx.fill();
+      if (i % 24 === 0) {
+        ctx.beginPath();
+        ctx.moveTo(phase1, i);
+        ctx.lineTo(phase2, i);
+        ctx.strokeStyle = `rgba(100, 200, 255, ${alpha * 0.5})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+}
+
+class OrbitalRing {
+  constructor(cx, cy, rx, ry, speed, color) {
+    this.cx = cx; this.cy = cy;
+    this.rx = rx; this.ry = ry;
+    this.speed = speed; this.color = color;
+  }
+  draw(t) {
+    ctx.save();
+    ctx.translate(this.cx, this.cy);
+    ctx.rotate(t * this.speed * 0.1);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, this.rx, this.ry, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = this.color;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.25;
+    ctx.setLineDash([4, 8]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const dotAngle = t * this.speed;
+    const dx = Math.cos(dotAngle) * this.rx;
+    const dy = Math.sin(dotAngle) * this.ry;
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(dx, dy, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+}
+
+class HexGrid {
+  constructor(x, y, size, rows, cols) {
+    this.x = x; this.y = y; this.size = size;
+    this.rows = rows; this.cols = cols;
+  }
+  draw(t) {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.globalAlpha = 0.06 + 0.03 * Math.sin(t * 0.5);
+    ctx.strokeStyle = '#00e5ff';
+    ctx.lineWidth = 0.5;
+    const s = this.size;
+    const h = s * Math.sqrt(3);
+    for (let r = 0; r < this.rows; r++) {
+      for (let c = 0; c < this.cols; c++) {
+        const cx = c * s * 1.5;
+        const cy = r * h + (c % 2 === 1 ? h / 2 : 0);
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = Math.PI / 3 * i + Math.PI / 6;
+          const px = cx + s * 0.5 * Math.cos(angle);
+          const py = cy + s * 0.5 * Math.sin(angle);
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+}
+
+const colors = [
+  'rgb(0, 229, 255)', 'rgb(41, 121, 255)', 'rgb(124, 77, 255)',
+  'rgb(0, 200, 230)', 'rgb(80, 100, 255)', 'rgb(160, 100, 255)'
+];
+
+const atoms = [], bonds = [], particles = [], dnaHelixes = [], rings = [], hexGrids = [];
+
+function buildMolecule(cx, cy, count, spread) {
+  const start = atoms.length;
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
+    const dist = 30 + Math.random() * spread;
+    const x = cx + Math.cos(angle) * dist;
+    const y = cy + Math.sin(angle) * dist;
+    const z = (Math.random() - 0.5) * 400;
+    const r = 8 + Math.random() * 14;
+    atoms.push(new Atom(x, y, z, r, colors[Math.floor(Math.random() * colors.length)]));
+  }
+  for (let i = start; i < atoms.length; i++) {
+    const partner = start + ((i - start + 1) % count);
+    bonds.push(new Bond(atoms[i], atoms[partner]));
+    if (Math.random() > 0.5 && i > start + 1) {
+      const cross = start + Math.floor(Math.random() * count);
+      if (cross !== i) bonds.push(new Bond(atoms[i], atoms[cross]));
+    }
+  }
+}
+
+function init() {
+  atoms.length = 0; bonds.length = 0; particles.length = 0;
+  dnaHelixes.length = 0; rings.length = 0; hexGrids.length = 0;
+
+  buildMolecule(W * 0.5, H * 0.45, 14, 130);
+  buildMolecule(W * 0.2, H * 0.3, 8, 80);
+  buildMolecule(W * 0.8, H * 0.6, 8, 80);
+  buildMolecule(W * 0.35, H * 0.75, 6, 60);
+  buildMolecule(W * 0.7, H * 0.25, 6, 60);
+
+  for (let i = 0; i < 200; i++) particles.push(new Particle());
+
+  dnaHelixes.push(new DNAHelix(W * 0.1, -20, H + 40, 0.1));
+  dnaHelixes.push(new DNAHelix(W * 0.9, -20, H + 40, -0.1));
+
+  rings.push(new OrbitalRing(W * 0.5, H * 0.45, 200, 80, 0.8, '#00e5ff'));
+  rings.push(new OrbitalRing(W * 0.5, H * 0.45, 260, 110, -0.5, '#7c4dff'));
+  rings.push(new OrbitalRing(W * 0.5, H * 0.45, 320, 140, 0.3, '#2979ff'));
+
+  hexGrids.push(new HexGrid(W * 0.05, H * 0.6, 30, 8, 10));
+  hexGrids.push(new HexGrid(W * 0.65, H * 0.05, 25, 6, 8));
+}
+
+init();
+window.addEventListener('resize', () => { resize(); init(); });
+
+function drawBackground(t) {
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, W * 0.8);
+  grad.addColorStop(0, '#0a1628');
+  grad.addColorStop(0.5, '#050e1f');
+  grad.addColorStop(1, '#020510');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+}
+
+let time = 0;
+function animate() {
+  time += 0.016;
+  drawBackground(time);
+
+  hexGrids.forEach(h => h.draw(time));
+  dnaHelixes.forEach(d => d.draw(time));
+  rings.forEach(r => r.draw(time));
+
+  bonds.forEach(b => b.draw());
+  atoms.forEach(a => { a.update(time); a.draw(); });
+
+  particles.forEach(p => { p.update(); p.draw(); });
+
+  const parallaxX = (mouse.x - W / 2) * 0.01;
+  const parallaxY = (mouse.y - H / 2) * 0.01;
+  atoms.forEach(a => {
+    a.x += parallaxX * (a.z / 1000);
+    a.y += parallaxY * (a.z / 1000);
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>

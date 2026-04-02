@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#252528">
+  <title>Mylab Trivitron — Next Generation Diagnostics</title>
+  <meta name="description" content="Mylab Trivitron Next Generation Technologies — Powering India's Diagnostics Acceleration through innovation, accessibility, and intelligent platforms.">
+
+  <link rel="icon" type="image/png" href="Mylab-Trivitron---Logo---Favicon-removebg-preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=46">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">
+      <img src="Mylab-Trivitron---Logo---Favicon-removebg-preview.png" alt="Mylab Trivitron" class="preloader__logo-img">
+    </div>
+    <div class="preloader__bar">
+      <div class="preloader__bar-inner" id="preloaderBar"></div>
+    </div>
+    <div class="preloader__counter">
+      <span id="preloaderCount">0</span><span>%</span>
+    </div>
+  </div>
+
+  <!-- Navigation (floating capsule) -->
+  <div class="nav-outer" id="navOuter">
+    <nav class="nav" id="nav">
+      <div class="nav__inner">
+        <div class="nav__left">
+          <a href="#hero" class="nav__link" data-magnetic>Home</a>
+          <a href="#products" class="nav__link" data-magnetic>Products</a>
+        </div>
+        <a href="#hero" class="nav__brand" data-magnetic>
+          <img src="Mylab-Trivitron---Logo---Favicon-removebg-preview.png" alt="" class="nav__brand-logo">
+          <span class="nav__brand-text">Mylab Trivitron</span>
+        </a>
+        <div class="nav__right">
+          <a href="#about" class="nav__link" data-magnetic>About Us</a>
+          <a href="#partnership" class="nav__link" data-magnetic>Partnership</a>
+          <a href="#contact" class="nav__link" data-magnetic>Contact Us</a>
+        </div>
+        <button type="button" class="nav__menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" data-magnetic>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <a href="#hero" class="mobile-menu__link">Home</a>
+      <a href="#products" class="mobile-menu__link">Products</a>
+      <a href="#about" class="mobile-menu__link">About Us</a>
+      <a href="#partnership" class="mobile-menu__link">Partnership &amp; JV</a>
+      <a href="#contact" class="mobile-menu__link">Contact Us</a>
+      <a href="#products" class="mobile-menu__link">Solutions</a>
+      <a href="#differentiators" class="mobile-menu__link">Why Us</a>
+      <a href="#team" class="mobile-menu__link">Leadership</a>
+    </div>
+  </div>
+
+  <!-- SVG clip: box-style bottom — flat middle, corner-like curves only at the ends -->
+  <svg class="hero__clip-svg" width="0" height="0" aria-hidden="true">
+    <defs>
+      <clipPath id="heroBottomCurve" clipPathUnits="objectBoundingBox">
+        <path d="M0,0 H1 V0.872 Q1,0.915 0.965,0.915 H0.035 Q0,0.915 0,0.872 V0 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__bg-video-wrap" aria-hidden="true">
+        <div class="hero__bg-video-stack" data-hero-videos>
+          <video
+            id="heroVideoA"
+            class="hero__bg-video hero__bg-video--layer is-active"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+          >
+            <source src="media/hero-bg-1.mp4" type="video/mp4">
+          </video>
+          <video
+            id="heroVideoB"
+            class="hero__bg-video hero__bg-video--layer"
+            muted
+            playsinline
+            preload="auto"
+          >
+            <source src="media/hero-bg-2.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__layout">
+      <div class="hero__copy">
+        <div class="hero__slides" data-hero-slides data-hero-animate>
+          <div class="hero__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2">
+            <h1 class="hero__headline">
+              From Innovation to Impact - We Power the Entire <span class="hero__headline-accent">Diagnostics Ecosystem</span>
+            </h1>
+            <p class="hero__lede">
+              A unified platform integrating technologies, access, and intelligence at national scale.
+            </p>
+          </div>
+          <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+            <h1 class="hero__headline">
+              Powering India&apos;s <span class="hero__headline-accent">Diagnostics Acceleration</span>
+            </h1>
+            <p class="hero__lede">
+              Enabling public health programs, national screening, and last-mile access.
+            </p>
+          </div>
+          <div class="hero__slides-nav" role="tablist" aria-label="Hero headlines">
+            <button type="button" class="hero__slides-dot is-active" role="tab" aria-selected="true" aria-label="First headline" data-hero-slide-to="0"></button>
+            <button type="button" class="hero__slides-dot" role="tab" aria-selected="false" aria-label="Second headline" data-hero-slide-to="1"></button>
+          </div>
+        </div>
+        <a href="#contact" class="hero__cta hero__cta--primary" data-hero-animate data-magnetic>
+          <span>Book a demo</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__trusted" data-hero-animate>
+      <div class="hero__trusted-inner">
+        <div class="hero__trusted-logos">
+          <div class="hero__trusted-logo-item">
+            <span class="hero__trusted-logo-text">Mylab Discovery<br>Solutions</span>
+          </div>
+          <div class="hero__trusted-logo-item">
+            <span class="hero__trusted-logo-text">Trivitron<br>Healthcare</span>
+          </div>
+          <div class="hero__trusted-logo-item">
+            <span class="hero__trusted-logo-text hero__trusted-logo-accent">National Scale<br>Diagnostics</span>
+          </div>
+          <div class="hero__trusted-logo-item">
+            <span class="hero__trusted-logo-text">End-to-End<br>Ecosystem</span>
+          </div>
+          <div class="hero__trusted-logo-item">
+            <span class="hero__trusted-logo-text">Public Health<br>Programs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRODUCTS (tabbed Product and Solution) ==================== -->
+  <section class="solution-showcase" id="products" aria-label="Products and solutions">
+    <div class="solution-showcase__bg" aria-hidden="true">
+      <div class="solution-showcase__gradient"></div>
+      <div class="solution-showcase__orb solution-showcase__orb--1"></div>
+      <div class="solution-showcase__orb solution-showcase__orb--2"></div>
+      <div class="solution-showcase__orb solution-showcase__orb--3"></div>
+      <div class="solution-showcase__mesh"></div>
+    </div>
+    <div class="solution-showcase__inner">
+      <header class="solution-showcase__header">
+        <h2 class="solution-showcase__title">Product and Solution</h2>
+        <p class="solution-showcase__subtitle">Explore our core diagnostic lines — from population screening to lab and point-of-care platforms.</p>
+      </header>
+
+      <div class="solution-showcase__card">
+        <div class="solution-showcase__tabbar" role="tablist" aria-label="Product categories">
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--active" role="tab" aria-selected="true" aria-controls="solution-panel-1" id="solution-tab-1" data-tab="0" data-magnetic style="--tab-accent:#00aea9;">
+            <span class="solution-showcase__tab-label">Blood screening</span>
+          </button>
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-2" id="solution-tab-2" data-tab="1" data-magnetic style="--tab-accent:#1986c2;">
+            <span class="solution-showcase__tab-label">TB</span>
+          </button>
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-3" id="solution-tab-3" data-tab="2" data-magnetic style="--tab-accent:#126fa0;">
+            <span class="solution-showcase__tab-label">Compact DX</span>
+          </button>
+          <button type="button" class="solution-showcase__tab solution-showcase__tab--mute" role="tab" aria-selected="false" aria-controls="solution-panel-4" id="solution-tab-4" data-tab="3" data-magnetic style="--tab-accent:#303030;">
+            <span class="solution-showcase__tab-label">Compact XL</span>
+          </button>
+        </div>
+
+        <div class="solution-showcase__body">
+          <article class="solution-showcase__panel is-active" role="tabpanel" id="solution-panel-1" aria-labelledby="solution-tab-1" aria-hidden="false">
+            <div class="solution-showcase__copy solution-showcase__copy--product">
+              <span class="product-showcase__badge">Molecular diagnostics · Blood screening</span>
+              <h3 class="product-showcase__title">Blood Screening</h3>
+              <p class="product-showcase__desc">Ensuring blood safety with NATSpert® nucleic acid testing (NAT) technology. Highly sensitive screening that detects HIV, Hepatitis B, and Hepatitis C to reduce transfusion-transmitted infections (TTIs).</p>
+              <a href="https://mylabglobal.com/diagnostic/molecular/blood-screening/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+                Learn more
+                <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="solution-showcase__visual">
+              <div class="solution-showcase__photo solution-showcase__photo--product-art">
+                <div class="solution-showcase__product-visual" aria-hidden="true">
+                  <span class="product-showcase__ring product-showcase__ring--outer"></span>
+                  <span class="product-showcase__ring product-showcase__ring--inner"></span>
+                  <span class="product-showcase__dot product-showcase__dot--1"></span>
+                  <span class="product-showcase__dot product-showcase__dot--2"></span>
+                  <span class="product-showcase__dot product-showcase__dot--3"></span>
+                  <span class="product-showcase__dot product-showcase__dot--4"></span>
+                  <div class="product-showcase__figure">
+                    <img src="assets/product-blood-screening.png" alt="Blood screening molecular diagnostics" width="480" height="400" loading="eager" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="solution-showcase__panel" role="tabpanel" id="solution-panel-2" aria-labelledby="solution-tab-2" aria-hidden="true">
+            <div class="solution-showcase__copy solution-showcase__copy--product">
+              <span class="product-showcase__badge">Global programs · End TB</span>
+              <h3 class="product-showcase__title">Tuberculosis Program</h3>
+              <p class="product-showcase__desc">End-to-end TB solutions spanning screening, molecular detection, and prevention. Built to support faster identification, stronger program response, and more cost-effective diagnostics delivery.</p>
+              <a href="https://mylabglobal.com/global-programs/tb-program/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+                Learn more
+                <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="solution-showcase__visual solution-showcase__visual--tb-open">
+              <div class="solution-showcase__tb-atmosphere">
+                <div class="solution-showcase__product-visual" aria-hidden="true">
+                  <span class="product-showcase__ring product-showcase__ring--outer"></span>
+                  <span class="product-showcase__ring product-showcase__ring--inner"></span>
+                  <span class="product-showcase__dot product-showcase__dot--1"></span>
+                  <span class="product-showcase__dot product-showcase__dot--2"></span>
+                  <span class="product-showcase__dot product-showcase__dot--3"></span>
+                  <span class="product-showcase__dot product-showcase__dot--4"></span>
+                  <div class="product-showcase__figure">
+                    <img src="assets/product-tb-program-clean-updated.png" alt="Tuberculosis molecular diagnostics solution" width="669" height="373" loading="eager" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="solution-showcase__panel" role="tabpanel" id="solution-panel-3" aria-labelledby="solution-tab-3" aria-hidden="true">
+            <div class="solution-showcase__copy solution-showcase__copy--product">
+              <span class="product-showcase__badge">Instrumentation · Fully-automated</span>
+              <h3 class="product-showcase__title">Compact DX<sup class="product-showcase__reg">®</sup></h3>
+              <p class="product-showcase__desc">Complete walkaway sample-to-report automation system. Fully automated molecular diagnostics platform delivering end-to-end processing from sample input to final report with minimal manual intervention.</p>
+              <a href="https://mylabglobal.com/instrument/compact-dx/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+                Learn more
+                <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="solution-showcase__visual">
+              <div class="solution-showcase__photo solution-showcase__photo--product-art">
+                <div class="solution-showcase__product-visual" aria-hidden="true">
+                  <span class="product-showcase__ring product-showcase__ring--outer"></span>
+                  <span class="product-showcase__ring product-showcase__ring--inner"></span>
+                  <span class="product-showcase__dot product-showcase__dot--1"></span>
+                  <span class="product-showcase__dot product-showcase__dot--2"></span>
+                  <span class="product-showcase__dot product-showcase__dot--3"></span>
+                  <span class="product-showcase__dot product-showcase__dot--4"></span>
+                  <div class="product-showcase__figure product-showcase__figure--instrument">
+                    <img src="assets/product-compact-dx.png" alt="Compact DX instrument" width="520" height="420" loading="eager" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="solution-showcase__panel" role="tabpanel" id="solution-panel-4" aria-labelledby="solution-tab-4" aria-hidden="true">
+            <div class="solution-showcase__copy solution-showcase__copy--product">
+              <span class="product-showcase__badge">Instrumentation · Semi-automated</span>
+              <h3 class="product-showcase__title">Compact XL<sup class="product-showcase__reg">®</sup></h3>
+              <p class="product-showcase__desc">Powerful sample-to-PCR ready molecular automation system. Automates sample handling to RT-PCR tube preparation using magnetic bead-based extraction. Processes up to 32 samples with zero cross-contamination.</p>
+              <a href="https://mylabglobal.com/instrument/compact-xl/" target="_blank" rel="noopener noreferrer" class="product-showcase__cta" data-magnetic>
+                Learn more
+                <span class="product-showcase__cta-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="solution-showcase__visual">
+              <div class="solution-showcase__photo solution-showcase__photo--product-art">
+                <div class="solution-showcase__product-visual" aria-hidden="true">
+                  <span class="product-showcase__ring product-showcase__ring--outer"></span>
+                  <span class="product-showcase__ring product-showcase__ring--inner"></span>
+                  <span class="product-showcase__dot product-showcase__dot--1"></span>
+                  <span class="product-showcase__dot product-showcase__dot--2"></span>
+                  <span class="product-showcase__dot product-showcase__dot--3"></span>
+                  <span class="product-showcase__dot product-showcase__dot--4"></span>
+                  <div class="product-showcase__figure product-showcase__figure--instrument">
+                    <img src="assets/product-compact-xl.png" alt="Compact XL instrument" width="520" height="420" loading="eager" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="section-wave" aria-hidden="true">
+      <svg class="section-wave__svg" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="section-wave__path" d="M0,64 C180,120 360,24 540,72 C720,120 900,32 1080,68 C1260,104 1380,48 1440,56 L1440,120 L0,120 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== KEY DIFFERENTIATORS ==================== -->
+  <section class="diff-showcase diff-showcase--nexus-pillars" id="differentiators" aria-label="Key differentiators">
+    <div class="diff-nexus-bg" aria-hidden="true">
+      <span class="diff-nexus-bg__orb diff-nexus-bg__orb--1"></span>
+      <span class="diff-nexus-bg__orb diff-nexus-bg__orb--2"></span>
+      <span class="diff-nexus-bg__orb diff-nexus-bg__orb--3"></span>
+      <span class="diff-nexus-bg__ring diff-nexus-bg__ring--1"></span>
+      <span class="diff-nexus-bg__ring diff-nexus-bg__ring--2"></span>
+      <span class="diff-nexus-bg__dot diff-nexus-bg__dot--1"></span>
+      <span class="diff-nexus-bg__dot diff-nexus-bg__dot--2"></span>
+      <span class="diff-nexus-bg__dot diff-nexus-bg__dot--3"></span>
+      <span class="diff-nexus-bg__dot diff-nexus-bg__dot--4"></span>
+      <span class="diff-nexus-bg__dot diff-nexus-bg__dot--5"></span>
+      <span class="diff-nexus-bg__dot diff-nexus-bg__dot--6"></span>
+      <span class="diff-nexus-bg__line diff-nexus-bg__line--1"></span>
+      <span class="diff-nexus-bg__line diff-nexus-bg__line--2"></span>
+      <span class="diff-nexus-bg__cross diff-nexus-bg__cross--1"></span>
+      <span class="diff-nexus-bg__cross diff-nexus-bg__cross--2"></span>
+    </div>
+    <div class="diff-showcase__inner">
+      <header class="diff-showcase__nexus-header">
+        <h2 class="diff-showcase__heading diff-showcase__heading--nexus" data-diff-section-animate>Key <strong>Differentiators</strong></h2>
+      </header>
+
+      <div class="diff-showcase__shell diff-showcase__pillars-shell" data-diff-section-animate>
+        <div class="diff-window diff-window--nexus-pillars" data-diff-window>
+          <div class="diff-pillars__toolbar">
+            <div class="diff-pillars__progress-track" aria-hidden="true">
+              <span class="diff-pillars__progress-bar" data-diff-progress></span>
+            </div>
+            <div class="diff-pillars__tabs" role="tablist" aria-label="Key differentiators">
+              <button type="button" class="diff-pillars__pill is-active" id="diff-tab-1" role="tab" aria-selected="true" aria-controls="diff-panel-1" data-diff-tab="0">Integrated Platform</button>
+              <button type="button" class="diff-pillars__pill" id="diff-tab-2" role="tab" aria-selected="false" aria-controls="diff-panel-2" data-diff-tab="1">Innovation + Delivery</button>
+              <button type="button" class="diff-pillars__pill" id="diff-tab-3" role="tab" aria-selected="false" aria-controls="diff-panel-3" data-diff-tab="2">Ecosystem Ownership</button>
+              <button type="button" class="diff-pillars__pill" id="diff-tab-4" role="tab" aria-selected="false" aria-controls="diff-panel-4" data-diff-tab="3">National Scale</button>
+            </div>
+          </div>
+
+          <div class="diff-window__stage diff-pillars__stage">
+            <article class="diff-pillars__panel diff-window__panel is-active" id="diff-panel-1" role="tabpanel" aria-labelledby="diff-tab-1" aria-hidden="false" data-diff-panel="0">
+              <div class="diff-pillars__grid">
+                <div class="diff-pillars__copy">
+                  <span class="diff-pillars__badge" data-diff-animate>Integrated Platform</span>
+                  <h3 class="diff-pillars__title" data-diff-animate>Integrated Diagnostic Transformation Platform</h3>
+                  <p class="diff-pillars__desc" data-diff-animate>Unlike fragmented players, Mylab Trivitron Next Generation Technologies Private Limited operates as a <strong>unified platform</strong>, seamlessly connecting innovation, distribution, and clinical adoption.</p>
+                </div>
+                <div class="diff-window__browser diff-pillars__mock" data-diff-browser>
+                  <div class="diff-pillars__mock-inner">
+                    <div class="diff-pillars__mock-table" aria-hidden="true">
+                      <div class="diff-pillars__mock-table-head">
+                        <span>Component</span>
+                        <span>Integration</span>
+                        <span>Type</span>
+                        <span>Status</span>
+                      </div>
+                      <div class="diff-pillars__mock-table-body">
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-modal" data-diff-float>
+                      <p class="diff-pillars__mock-modal-title">Platform insight</p>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Signal:</span>
+                        <p class="diff-pillars__mock-text">End-to-end diagnostic workflow unified under one operating platform.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Connected:</span>
+                        <p class="diff-pillars__mock-text">Innovation, manufacturing, distribution, and clinical adoption linked seamlessly.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Outcome:</span>
+                        <p class="diff-pillars__mock-text">Zero fragmentation from product creation to patient impact.</p>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-strip" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="diff-pillars__panel diff-window__panel" id="diff-panel-2" role="tabpanel" aria-labelledby="diff-tab-2" aria-hidden="true" data-diff-panel="1">
+              <div class="diff-pillars__grid">
+                <div class="diff-pillars__copy">
+                  <span class="diff-pillars__badge" data-diff-animate>Innovation + Delivery</span>
+                  <h3 class="diff-pillars__title" data-diff-animate>Innovation Engines + Delivery Engine</h3>
+                  <p class="diff-pillars__desc" data-diff-animate>Backed by <strong>Mylab Discovery Solutions</strong> and <strong>Trivitron Healthcare</strong> as Innovation Engines, and powered by the JV as the Delivery Engine &mdash; this structure eliminates the traditional gap between product development and market access.</p>
+                </div>
+                <div class="diff-window__browser diff-pillars__mock" data-diff-browser>
+                  <div class="diff-pillars__mock-inner">
+                    <div class="diff-pillars__mock-table" aria-hidden="true">
+                      <div class="diff-pillars__mock-table-head">
+                        <span>Engine</span>
+                        <span>Role</span>
+                        <span>Deliverable</span>
+                        <span>Stage</span>
+                      </div>
+                      <div class="diff-pillars__mock-table-body">
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-modal" data-diff-float>
+                      <p class="diff-pillars__mock-modal-title">Architecture insight</p>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Innovation:</span>
+                        <p class="diff-pillars__mock-text">Mylab Discovery and Trivitron Healthcare drive R&amp;D and manufacturing.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Delivery:</span>
+                        <p class="diff-pillars__mock-text">JV entity bridges the traditional gap between development and market access.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Result:</span>
+                        <p class="diff-pillars__mock-text">Seamless product-to-patient pipeline with no handoff gaps.</p>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-strip" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="diff-pillars__panel diff-window__panel" id="diff-panel-3" role="tabpanel" aria-labelledby="diff-tab-3" aria-hidden="true" data-diff-panel="2">
+              <div class="diff-pillars__grid">
+                <div class="diff-pillars__copy">
+                  <span class="diff-pillars__badge" data-diff-animate>Ecosystem Ownership</span>
+                  <h3 class="diff-pillars__title" data-diff-animate>Ecosystem Ownership, Not Just Distribution</h3>
+                  <p class="diff-pillars__desc" data-diff-animate>We go beyond selling products &mdash; <strong>owning the diagnostics ecosystem end-to-end</strong>, from lab integration and point-of-care deployment to data-driven decision support.</p>
+                </div>
+                <div class="diff-window__browser diff-pillars__mock" data-diff-browser>
+                  <div class="diff-pillars__mock-inner">
+                    <div class="diff-pillars__mock-table" aria-hidden="true">
+                      <div class="diff-pillars__mock-table-head">
+                        <span>Layer</span>
+                        <span>Function</span>
+                        <span>Deployment</span>
+                        <span>Reach</span>
+                      </div>
+                      <div class="diff-pillars__mock-table-body">
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-modal" data-diff-float>
+                      <p class="diff-pillars__mock-modal-title">Ecosystem insight</p>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Scope:</span>
+                        <p class="diff-pillars__mock-text">Lab integration, point-of-care deployment, and decision support owned end-to-end.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Differentiator:</span>
+                        <p class="diff-pillars__mock-text">Not just distribution — full ecosystem control from sample to decision.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Impact:</span>
+                        <p class="diff-pillars__mock-text">Data-driven diagnostics delivery with complete value chain ownership.</p>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-strip" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="diff-pillars__panel diff-window__panel" id="diff-panel-4" role="tabpanel" aria-labelledby="diff-tab-4" aria-hidden="true" data-diff-panel="3">
+              <div class="diff-pillars__grid">
+                <div class="diff-pillars__copy">
+                  <span class="diff-pillars__badge" data-diff-animate>National Scale</span>
+                  <h3 class="diff-pillars__title" data-diff-animate>National-Scale Public Health Enablement</h3>
+                  <p class="diff-pillars__desc" data-diff-animate>Strategically aligned to support India&apos;s <strong>National Diagnostics Acceleration Platform</strong> &mdash; built to deliver at population scale, powering public health programs, screening initiatives, and rapid response systems.</p>
+                </div>
+                <div class="diff-window__browser diff-pillars__mock" data-diff-browser>
+                  <div class="diff-pillars__mock-inner">
+                    <div class="diff-pillars__mock-table" aria-hidden="true">
+                      <div class="diff-pillars__mock-table-head">
+                        <span>Program</span>
+                        <span>Coverage</span>
+                        <span>Population</span>
+                        <span>Status</span>
+                      </div>
+                      <div class="diff-pillars__mock-table-body">
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                        <div class="diff-pillars__mock-row"></div>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-modal" data-diff-float>
+                      <p class="diff-pillars__mock-modal-title">Scale insight</p>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Alignment:</span>
+                        <p class="diff-pillars__mock-text">Built for India&apos;s National Diagnostics Acceleration Platform requirements.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Capability:</span>
+                        <p class="diff-pillars__mock-text">Population-scale delivery powering screening drives and rapid response.</p>
+                      </div>
+                      <div class="diff-pillars__mock-section">
+                        <span class="diff-pillars__mock-label">Readiness:</span>
+                        <p class="diff-pillars__mock-text">Public health program infrastructure operational and scalable.</p>
+                      </div>
+                    </div>
+                    <div class="diff-pillars__mock-strip" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MARQUEE ==================== -->
+  <section class="marquee">
+    <div class="marquee__bg" aria-hidden="true">
+      <div class="marquee__gradient"></div>
+      <div class="marquee__orb marquee__orb--1"></div>
+      <div class="marquee__orb marquee__orb--2"></div>
+      <div class="marquee__lines"></div>
+    </div>
+    <div class="marquee__track" data-marquee>
+      <span>Molecular Diagnostics &mdash;</span>
+      <span>Point-of-Care Testing &mdash;</span>
+      <span>Infectious Disease &mdash;</span>
+      <span>Genomics &mdash;</span>
+      <span>Blood Screening &mdash;</span>
+      <span>Instrumentation &mdash;</span>
+      <span>Molecular Diagnostics &mdash;</span>
+      <span>Point-of-Care Testing &mdash;</span>
+      <span>Infectious Disease &mdash;</span>
+      <span>Genomics &mdash;</span>
+      <span>Blood Screening &mdash;</span>
+      <span>Instrumentation &mdash;</span>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT — Cinematic scroll story (Nexus-style cards) ==================== -->
+  <section class="about-cinematic" id="about" data-about-cinematic aria-label="About Us">
+    <div class="about-cinematic__pin">
+      <div class="about-cinematic__viewport">
+
+        <article class="about-scene about-scene--nexus about-scene--partnership" id="partnership" data-about-scene style="--scene-bg:#00aea9; --scene-bg2:#008f8a; --scene-divider:#1986c2; --scene-photo:url(&quot;assets/partnership-bg.png&quot;);">
+          <div class="about-scene__bg" aria-hidden="true">
+            <div class="about-scene__bg-inner">
+              <div class="about-scene__bg-photo"></div>
+            </div>
+            <div class="about-scene__bg-mesh"></div>
+            <div class="about-scene__bg-ornaments">
+              <span class="about-orn about-orn--ring"></span>
+              <span class="about-orn about-orn--grid"></span>
+              <span class="about-orn about-orn--arc"></span>
+            </div>
+          </div>
+          <svg class="about-scene__divider" style="color: var(--scene-divider)" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path class="about-scene__divider-path" fill="currentColor" d="M0,96 C220,40 440,120 720,72 C920,36 1120,100 1320,64 C1380,52 1400,56 1440,48 L1440,160 L0,160 Z"/>
+          </svg>
+          <div class="about-scene__content">
+            <p class="about-scene__chapter" data-scene-chapter>Partnership at the core</p>
+            <div class="about-scene__card" data-scene-card>
+              <div class="about-scene__card-grid about-scene__card-grid--partnership">
+                <div class="about-scene__card-copy">
+                  <span class="about-scene__pill" data-scene-pill>Partnership &amp; JV</span>
+                  <h2 class="about-scene__headline" data-scene-headline>Strategic alliance.<br><strong>One operating company.</strong></h2>
+                  <p class="about-scene__lead">Mylab Trivitron is the joint venture uniting Mylab Discovery Solutions&apos; molecular innovation with Trivitron Healthcare&apos;s manufacturing depth and commercial footprint — designed to move from bench to bedside at national scale.</p>
+                  <ul class="about-scene__bullets">
+                    <li data-scene-bullet>Formal JV aligning R&amp;D, regulatory, quality, and GMP pathways across both parent organizations</li>
+                    <li data-scene-bullet>One roadmap for assays, instruments, and program deployments — not siloed catalogue handoffs</li>
+                    <li data-scene-bullet>Blood safety, TB programs, and lab automation with a shared commercial, service, and training backbone</li>
+                    <li data-scene-bullet>We pursue strategic distribution, co-development, OEM, and public-sector alliances aligned with accessible diagnostics</li>
+                  </ul>
+                </div>
+                <div class="about-scene__visual about-scene__visual--jv" data-scene-visual aria-hidden="true">
+                  <div class="about-scene__visual-frame">
+                    <img src="assets/jv-team-collaboration.png" alt="" width="1024" height="682" loading="lazy" decoding="async">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="about-scene about-scene--nexus" data-about-scene style="--scene-bg:#1986c2; --scene-bg2:#1478ad; --scene-divider:#303030; --scene-photo:url(&quot;https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1920&amp;q=80&quot;);">
+          <div class="about-scene__bg" aria-hidden="true">
+            <div class="about-scene__bg-inner">
+              <div class="about-scene__bg-photo"></div>
+            </div>
+            <div class="about-scene__bg-mesh about-scene__bg-mesh--blue"></div>
+            <div class="about-scene__bg-ornaments">
+              <span class="about-orn about-orn--ring about-orn--blur"></span>
+              <span class="about-orn about-orn--hex"></span>
+            </div>
+          </div>
+          <svg class="about-scene__divider" style="color: var(--scene-divider)" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path class="about-scene__divider-path" fill="currentColor" d="M0,88 C200,132 500,32 780,92 C960,128 1180,48 1440,80 L1440,160 L0,160 Z"/>
+          </svg>
+          <div class="about-scene__content">
+            <div class="about-scene__card" data-scene-card>
+              <div class="about-scene__card-grid about-scene__card-grid--vm">
+                <div class="about-scene__card-copy">
+                  <span class="about-scene__pill" data-scene-pill>Vision &amp; Mission</span>
+                  <div class="about-scene__vm-pair">
+                    <div class="about-scene__vm-aside">
+                      <div class="about-scene__visual about-scene__visual--vm" data-scene-visual aria-hidden="true">
+                        <div class="about-scene__visual-frame">
+                          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&amp;fit=crop&amp;w=640&amp;q=80" alt="" width="400" height="280" loading="lazy" decoding="async">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="about-scene__vm-copy">
+                      <div class="about-scene__vm-text">
+                        <h3 class="about-scene__vm-heading">Vision</h3>
+                        <h2 class="about-scene__headline about-scene__headline--vm" data-scene-headline>Every care decision,<br><strong>informed in time.</strong></h2>
+                        <ul class="about-scene__bullets about-scene__bullets--vm">
+                          <li data-scene-bullet>India's trusted Diagnostic Transformation Platform</li>
+                          <li data-scene-bullet>Diagnostics wherever care happens — lab, hospital, or field</li>
+                          <li data-scene-bullet>Timely, accessible, and intelligent by design</li>
+                        </ul>
+                      </div>
+                      <div class="about-scene__vm-text about-scene__vm-text--mission">
+                        <h3 class="about-scene__vm-heading">Mission</h3>
+                        <h2 class="about-scene__headline about-scene__headline--vm" data-scene-headline>Innovation delivered<br><strong>at national scale.</strong></h2>
+                        <ul class="about-scene__bullets about-scene__bullets--vm">
+                          <li data-scene-bullet>Unify discovery and deployment — not slides, shipping</li>
+                          <li data-scene-bullet>Connect assays, instruments, and programs end-to-end</li>
+                          <li data-scene-bullet>Power labs, screening drives, and response with one stack</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="about-scene about-scene--nexus about-scene--leadership" data-about-scene id="team" style="--scene-bg:#303030; --scene-bg2:#00aea9; --scene-divider:#0e1215; --scene-photo:url(&quot;https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1920&amp;q=80&quot;);">
+          <div class="about-scene__bg" aria-hidden="true">
+            <div class="about-scene__bg-inner about-scene__bg-inner--lead">
+              <div class="about-scene__bg-photo"></div>
+            </div>
+            <div class="about-scene__bg-mesh about-scene__bg-mesh--lead"></div>
+            <div class="about-scene__bg-ornaments">
+              <span class="about-orn about-orn--ring about-orn--blue"></span>
+              <span class="about-orn about-orn--dots-lg"></span>
+              <span class="about-orn about-orn--arc"></span>
+            </div>
+          </div>
+          <svg class="about-scene__divider" style="color: var(--scene-divider)" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path class="about-scene__divider-path" fill="currentColor" d="M0,100 C240,48 500,124 780,76 C1050,28 1280,108 1440,84 L1440,160 L0,160 Z"/>
+          </svg>
+          <div class="about-scene__content about-scene__content--lead">
+            <div class="about-scene__card about-scene__card--wide" data-scene-card>
+              <div class="about-scene__card-head">
+                <span class="about-scene__pill" data-scene-pill>Leadership</span>
+                <h2 class="about-scene__headline about-scene__headline--compact" data-scene-headline>People behind <strong>the platform.</strong></h2>
+              </div>
+              <div class="about-scene__lead-board">
+                <div class="about-scene__lead-mosaic about-scene__lead-mosaic--stagger" data-scene-lead-group aria-label="Leadership team">
+                  <div class="team__card team__card--about team__card--lead" data-scene-lead-card>
+                    <div class="team__card-skin">
+                      <div class="team__card-info">
+                        <p class="team__card-role">Chairman &amp; Managing Director</p>
+                        <h4>Dr. GSK Velu</h4>
+                        <span class="team__card-company">Mylab Trivitron</span>
+                      </div>
+                      <div class="team__card-photo-frame">
+                        <img src="assets/lead-gsk-velu.png" alt="Dr. GSK Velu" width="320" height="320" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="team__card team__card--about team__card--lead" data-scene-lead-card>
+                    <div class="team__card-skin team__card-skin--flip">
+                      <div class="team__card-photo-frame">
+                        <img src="assets/lead-chandra-ganjoo.png" alt="Chandra Ganjoo" width="320" height="320" loading="lazy" decoding="async">
+                      </div>
+                      <div class="team__card-info">
+                        <p class="team__card-role">Group CEO</p>
+                        <h4>Chandra Ganjoo</h4>
+                        <span class="team__card-company">Mylab Trivitron</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="team__card team__card--about team__card--lead" data-scene-lead-card>
+                    <div class="team__card-skin">
+                      <div class="team__card-info">
+                        <p class="team__card-role">Managing Director</p>
+                        <h4>Hasmukh Rawal</h4>
+                        <span class="team__card-company">Mylab Trivitron</span>
+                      </div>
+                      <div class="team__card-photo-frame">
+                        <img src="assets/lead-hasmukh-rawal.png" alt="Hasmukh Rawal" width="320" height="320" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="team__card team__card--about team__card--lead" data-scene-lead-card>
+                    <div class="team__card-skin team__card-skin--flip">
+                      <div class="team__card-photo-frame">
+                        <img src="assets/lead-gautam-wankhede.png" alt="Gautam Wankhade" width="320" height="320" loading="lazy" decoding="async">
+                      </div>
+                      <div class="team__card-info">
+                        <p class="team__card-role">Director</p>
+                        <h4>Gautam Wankhade</h4>
+                        <span class="team__card-company">Mylab Trivitron</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="team__card team__card--about team__card--lead" data-scene-lead-card>
+                    <div class="team__card-skin">
+                      <div class="team__card-info">
+                        <p class="team__card-role">Director</p>
+                        <h4>Rahul Patil</h4>
+                        <span class="team__card-company">Mylab Trivitron</span>
+                      </div>
+                      <div class="team__card-photo-frame">
+                        <img src="assets/lead-rahul-patil.png" alt="Rahul Patil" width="320" height="320" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="team__card team__card--about team__card--lead" data-scene-lead-card>
+                    <div class="team__card-skin team__card-skin--flip">
+                      <div class="team__card-photo-frame">
+                        <img src="assets/lead-debarshi-dey.png" alt="Debarshi Dey" width="320" height="320" loading="lazy" decoding="async">
+                      </div>
+                      <div class="team__card-info">
+                        <p class="team__card-role">Director</p>
+                        <h4>Debarshi Dey</h4>
+                        <span class="team__card-company">Mylab Trivitron</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT + FOOTER — futuristic floating band ==================== -->
+  <div class="contact-footer-band">
+    <div class="contact-footer-band__bg" aria-hidden="true">
+      <div class="contact-footer-band__orb contact-footer-band__orb--1"></div>
+      <div class="contact-footer-band__orb contact-footer-band__orb--2"></div>
+      <div class="contact-footer-band__orb contact-footer-band__orb--3"></div>
+      <div class="contact-footer-band__mesh"></div>
+    </div>
+
+    <section class="floating-contact" id="contact" aria-label="Contact us">
+      <div class="floating-contact__inner">
+        <header class="floating-contact__section-head">
+          <span class="floating-contact__eyebrow" data-reveal>Contact us</span>
+          <h2 class="floating-contact__cta-headline" data-reveal>
+            Connect with the team that matches your next move.
+          </h2>
+          <p class="floating-contact__section-copy" data-reveal>
+            Reach Mylabs for diagnostics programs, instrumentation, and partnership conversations, or connect with Trivitron Digital.ai for connected workflows, analytics, and AI-led transformation initiatives.
+          </p>
+        </header>
+
+        <div class="floating-contact__grid">
+          <article class="floating-contact__panel floating-contact__panel--mylabs">
+            <header class="floating-contact__cta-block">
+              <span class="floating-contact__eyebrow" data-reveal>Contact Mylabs</span>
+              <h3 class="floating-contact__panel-title" data-reveal>
+                Build your next diagnostics milestone with Mylabs.
+              </h3>
+              <p class="floating-contact__panel-lead" data-reveal>
+                From molecular diagnostics and screening programs to lab expansion and strategic partnerships, our team can help shape the right path forward.
+              </p>
+              <a href="#contactFormMylabs" class="floating-contact__contact-pill" data-reveal data-magnetic>Contact Mylabs</a>
+            </header>
+            <form class="contact__form floating-contact__form" id="contactFormMylabs">
+              <input type="hidden" name="team" value="mylabs">
+              <div class="floating-contact__form-grid">
+                <div class="form__group form__group--light" data-reveal>
+                  <label for="mylabs-name">Full name</label>
+                  <input type="text" id="mylabs-name" name="name" placeholder="Your name" required autocomplete="name">
+                </div>
+                <div class="form__group form__group--light" data-reveal>
+                  <label for="mylabs-email">Email</label>
+                  <input type="email" id="mylabs-email" name="email" placeholder="you@organization.com" required autocomplete="email">
+                </div>
+                <div class="form__group form__group--light" data-reveal>
+                  <label for="mylabs-organization">Organization</label>
+                  <input type="text" id="mylabs-organization" name="organization" placeholder="Company / hospital / lab" autocomplete="organization">
+                </div>
+                <div class="form__group form__group--light" data-reveal>
+                  <label for="mylabs-message">Message</label>
+                  <textarea id="mylabs-message" name="message" rows="2" placeholder="Tell us about your program, product need, or partnership objective."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="contact__submit floating-contact__submit" data-magnetic data-reveal>
+                <span>Send to Mylabs</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+          </article>
+
+          <article class="floating-contact__panel floating-contact__panel--digital">
+            <header class="floating-contact__cta-block">
+              <div class="floating-contact__brand-lockup floating-contact__brand-lockup--digital" data-reveal>
+                <img src="assets/trivitron-digital-ai-logo.png" alt="Trivitron Digital.ai" class="floating-contact__brand-logo floating-contact__brand-logo--digital" width="738" height="240" loading="lazy" decoding="async">
+              </div>
+              <span class="floating-contact__eyebrow" data-reveal>Contact Trivitron Digital.ai</span>
+              <h3 class="floating-contact__panel-title" data-reveal>
+                Build a Smarter Lab with Our LIMS and AI Tools
+              </h3>
+              <p class="floating-contact__panel-lead" data-reveal>
+                Need More? Check Out Our LIMS and AI Reporting Solutions.
+              </p>
+              <a href="https://trivitrondigital.ai/" target="_blank" rel="noopener noreferrer" class="floating-contact__contact-pill" data-reveal data-magnetic>Visit TrivitronDigitalai</a>
+            </header>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="floating-footer" aria-label="Site footer">
+      <div class="floating-footer__inner">
+        <div class="floating-footer__col floating-footer__col--brand">
+          <a href="#hero" class="floating-footer__brand-link">
+            <img src="Mylab-Trivitron---Logo---Favicon-removebg-preview.png" alt="Mylab Trivitron" class="floating-footer__logo" width="160" height="40" loading="lazy">
+          </a>
+          <p class="floating-footer__tagline">Next Generation Technologies — powering India&apos;s diagnostics acceleration.</p>
+          <div class="floating-footer__social" aria-label="Social links">
+            <a class="floating-footer__social-btn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a class="floating-footer__social-btn" href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a class="floating-footer__social-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a class="floating-footer__social-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="floating-footer__col">
+          <h4 class="floating-footer__heading">Platform</h4>
+          <nav class="floating-footer__nav" aria-label="Platform">
+            <a href="#products">Platform overview</a>
+            <a href="#differentiators">Why choose us</a>
+            <a href="#stats">Impact at a glance</a>
+            <a href="#contact">Request a demo</a>
+          </nav>
+        </div>
+        <div class="floating-footer__col">
+          <h4 class="floating-footer__heading">Solutions</h4>
+          <nav class="floating-footer__nav" aria-label="Solutions">
+            <a href="#products">Blood screening</a>
+            <a href="#products">TB programs</a>
+            <a href="#products">Compact DX &amp; XL</a>
+            <a href="#partnership">Public health &amp; programs</a>
+          </nav>
+        </div>
+        <div class="floating-footer__col">
+          <h4 class="floating-footer__heading">Company</h4>
+          <nav class="floating-footer__nav" aria-label="Company">
+            <a href="#about">About us</a>
+            <a href="#partnership">Partnership &amp; JV</a>
+            <a href="#team">Leadership</a>
+            <a href="https://mylabglobal.com/" target="_blank" rel="noopener noreferrer">Mylab Discovery</a>
+            <a href="https://www.trivitron.com/" target="_blank" rel="noopener noreferrer">Trivitron Healthcare</a>
+          </nav>
+        </div>
+        <div class="floating-footer__col">
+          <h4 class="floating-footer__heading">Resources</h4>
+          <nav class="floating-footer__nav" aria-label="Resources">
+            <a href="#contact">Contact</a>
+            <a href="mailto:info@mylabtrivitron.com">info@mylabtrivitron.com</a>
+            <a href="#products">Product deep-dives</a>
+          </nav>
+        </div>
+      </div>
+      <div class="floating-footer__bar">
+        <span>&copy; 2026 Mylab Trivitron Next Generation Technologies Pvt. Ltd. All rights reserved.</span>
+        <div class="floating-footer__legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- GSAP + Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
+
+  <script src="script.js?v=16"></script>
+</body>
+</html>

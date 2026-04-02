@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal: #00aea9;
+  --blue: #1986c2;
+  --dark: #303030;
+  --canvas: #0e1215;
+  --lavender: #f4f3f9;
+  --card-deep: #2a1f4e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-geist-sans, 'Inter', system-ui, sans-serif);
+  background: var(--canvas);
+  color: #f0f4f8;
+  overflow-x: hidden;
+}

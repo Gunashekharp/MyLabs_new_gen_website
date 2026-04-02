@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mylab Trivitron | India's Diagnostics Transformation Platform</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">
+        <img src="assets/images/logo.png" alt="Mylab Trivitron Logo" />
+        <span class="logo-text">Mylab Trivitron</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" data-section="hero">Home</a></li>
+        <li><a href="#about" data-section="about">The JV</a></li>
+        <li><a href="#vision" data-section="vision">Vision & Mission</a></li>
+        <li><a href="#differentiators" data-section="differentiators">Why Us</a></li>
+        <li><a href="#products" data-section="products">Products</a></li>
+        <li><a href="#team" data-section="team">Leadership</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <canvas id="molecularCanvas"></canvas>
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-scanline"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">A Joint Venture by Mylab Discovery Solutions &amp; Trivitron Healthcare</div>
+      <h1 class="hero-title" id="heroTitle">
+        From Innovation to Impact &mdash; We Power the <span class="highlight">Entire Diagnostics Ecosystem</span>
+      </h1>
+      <p class="hero-sub" id="heroSub">
+        A unified platform integrating technologies, access, and intelligence at national scale.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">Explore Products <span class="btn-icon">&rarr;</span></a>
+        <a href="#vision" class="btn btn-outline">Our Vision <span class="btn-icon">&rarr;</span></a>
+      </div>
+      <div class="hero-indicators" id="heroIndicators">
+        <button class="indicator active" data-index="0"></button>
+        <button class="indicator" data-index="1"></button>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-icon"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS BAR ==================== -->
+  <section class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-target="2">0</span>
+        <span class="stat-label">Innovation Engines</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="1">0</span>
+        <span class="stat-label">Unified Delivery Platform</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label" style="font-size:1.5rem;font-weight:700;color:#fff">National Scale</span>
+        <span class="stat-label">Public Health Programs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label" style="font-size:1.5rem;font-weight:700;color:#fff">End-to-End</span>
+        <span class="stat-label">Ecosystem Ownership</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT THE JV ==================== -->
+  <section class="section about-jv-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Joint Venture</span>
+        <h2 class="section-title">Two Powerhouses. One Platform.</h2>
+      </div>
+      <div class="jv-content reveal">
+        <div class="jv-diagram">
+          <div class="jv-entity jv-mylab tilt-card">
+            <div class="jv-entity-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/></svg>
+            </div>
+            <h3>Mylab Discovery Solutions</h3>
+            <p class="jv-role">Innovation Engine</p>
+            <p class="jv-desc">An Indian diagnostic company that develops &amp; commercializes tests used in human diagnostics, food safety, agriculture, and veterinary medicine &mdash; empowering labs to obtain reliable, timely, and actionable results.</p>
+          </div>
+          <div class="jv-connector">
+            <div class="jv-connector-line"></div>
+            <div class="jv-connector-badge">JV</div>
+            <div class="jv-connector-line"></div>
+          </div>
+          <div class="jv-entity jv-trivitron tilt-card">
+            <div class="jv-entity-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            </div>
+            <h3>Trivitron Healthcare</h3>
+            <p class="jv-role">Innovation Engine</p>
+            <p class="jv-desc">One of India's largest medical technology companies with global reach across diagnostics, imaging, and healthcare IT.</p>
+          </div>
+        </div>
+        <div class="jv-result reveal">
+          <div class="jv-result-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3>Mylab Trivitron Next Generation Technologies Pvt. Ltd.</h3>
+          <p>The <strong>Delivery Engine</strong> &mdash; a joint venture entity that bridges the gap between innovation and market access, operating as India's definitive diagnostics delivery platform at national scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECHNOLOGY SHOWCASE ==================== -->
+  <section class="section tech-showcase" id="techShowcase">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Capabilities</span>
+        <h2 class="section-title neon-title">Advancing Diagnostics Through Technology</h2>
+        <p class="section-desc">World-class infrastructure and cutting-edge innovation powering India's diagnostics revolution.</p>
+      </div>
+      <div class="tech-grid reveal">
+        <div class="tech-card tech-card-lg">
+          <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Advanced Laboratory" loading="lazy" />
+          <div class="tech-card-content">
+            <span class="tech-card-tag">Infrastructure</span>
+            <h3>Advanced Laboratories</h3>
+            <p>State-of-the-art facilities powering next-generation diagnostic research and development.</p>
+          </div>
+          <div class="tech-card-glow"></div>
+        </div>
+        <div class="tech-card">
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80" alt="Molecular Research" loading="lazy" />
+          <div class="tech-card-content">
+            <span class="tech-card-tag">R&amp;D</span>
+            <h3>Molecular Diagnostics</h3>
+            <p>Breakthrough PCR and NAT testing platforms.</p>
+          </div>
+          <div class="tech-card-glow"></div>
+        </div>
+        <div class="tech-card">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Point of Care" loading="lazy" />
+          <div class="tech-card-content">
+            <span class="tech-card-tag">Access</span>
+            <h3>Point-of-Care Testing</h3>
+            <p>Bringing diagnostics to every doorstep across India.</p>
+          </div>
+          <div class="tech-card-glow"></div>
+        </div>
+        <div class="tech-card">
+          <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=600&q=80" alt="Lab Automation" loading="lazy" />
+          <div class="tech-card-content">
+            <span class="tech-card-tag">Automation</span>
+            <h3>Intelligent Lab Systems</h3>
+            <p>Walkaway automation for faster, more accurate results.</p>
+          </div>
+          <div class="tech-card-glow"></div>
+        </div>
+        <div class="tech-card">
+          <img src="https://images.unsplash.com/photo-1581093458791-9f3c3250a8b0?auto=format&fit=crop&w=600&q=80" alt="Data Analytics" loading="lazy" />
+          <div class="tech-card-content">
+            <span class="tech-card-tag">Intelligence</span>
+            <h3>Data-Driven Insights</h3>
+            <p>AI-powered analytics for smarter clinical decisions.</p>
+          </div>
+          <div class="tech-card-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Wave Divider ====== -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,60 C360,0 1080,0 1440,60 L1440,0 L0,0 Z" fill="#f5fafa"/>
+    </svg>
+  </div>
+
+  <!-- ==================== VISION & MISSION ==================== -->
+  <section class="section vision-section" id="vision">
+    <div class="vm-bg-orb vm-orb-1"></div>
+    <div class="vm-bg-orb vm-orb-2"></div>
+    <div class="vm-bg-grid"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Purpose</span>
+        <h2 class="section-title">Vision & Mission</h2>
+        <p class="section-desc">The guiding principles that drive every decision, every innovation, and every life we touch.</p>
+      </div>
+      <div class="vm-grid">
+        <div class="vm-card reveal tilt-card" data-type="vision">
+          <div class="vm-card-glow"></div>
+          <div class="vm-card-border"></div>
+          <div class="vm-card-inner">
+            <div class="vm-icon-wrap">
+              <div class="vm-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              </div>
+              <div class="vm-icon-ring"></div>
+            </div>
+            <span class="vm-label">Vision</span>
+            <h3>Transforming India's Diagnostics Future</h3>
+            <p>To be India's most trusted and pervasive Diagnostic Transformation Platform, powering a future where every healthcare decision is enabled by timely, accessible, and intelligent diagnostics.</p>
+            <ul class="vm-highlights">
+              <li><span class="vm-highlight-dot"></span>Trusted nationwide platform</li>
+              <li><span class="vm-highlight-dot"></span>Timely &amp; accessible diagnostics</li>
+              <li><span class="vm-highlight-dot"></span>Intelligence-driven healthcare</li>
+            </ul>
+          </div>
+        </div>
+        <div class="vm-card reveal tilt-card" data-type="mission">
+          <div class="vm-card-glow"></div>
+          <div class="vm-card-border"></div>
+          <div class="vm-card-inner">
+            <div class="vm-icon-wrap">
+              <div class="vm-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="vm-icon-ring"></div>
+            </div>
+            <span class="vm-label">Mission</span>
+            <h3>India's Definitive Delivery Engine</h3>
+            <p>To integrate innovation and delivery by operating as India's definitive diagnostics delivery engine &mdash; connecting breakthrough technologies from Mylab Discovery Solutions and Trivitron Healthcare to every laboratory, hospital, and patient, while enabling national-scale access through public health programs and the National Diagnostics Acceleration Platform.</p>
+            <ul class="vm-highlights">
+              <li><span class="vm-highlight-dot"></span>Innovation meets delivery</li>
+              <li><span class="vm-highlight-dot"></span>National-scale public health</li>
+              <li><span class="vm-highlight-dot"></span>End-to-end ecosystem access</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="vm-tagline reveal">
+        <div class="vm-tagline-line"></div>
+        <p>One Platform. Infinite Possibilities.</p>
+        <div class="vm-tagline-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Wave Divider ====== -->
+  <div class="wave-divider flip">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,60 C360,0 1080,0 1440,60 L1440,0 L0,0 Z" fill="#f5fafa"/>
+    </svg>
+  </div>
+
+  <!-- ==================== KEY DIFFERENTIATORS ==================== -->
+  <section class="section diff-section" id="differentiators">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What Sets Us Apart</span>
+        <h2 class="section-title">Key Differentiators</h2>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-card reveal reveal-delay-1 tilt-card">
+          <div class="diff-number">01</div>
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3>Integrated Diagnostic Transformation Platform</h3>
+          <p>Unlike fragmented players, we operate as a unified platform seamlessly connecting innovation, distribution, and clinical adoption.</p>
+        </div>
+        <div class="diff-card reveal reveal-delay-2 tilt-card">
+          <div class="diff-number">02</div>
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Innovation Engines + Delivery Engine</h3>
+          <p>Backed by Mylab Discovery Solutions and Trivitron Healthcare as Innovation Engines, powered by the JV as the Delivery Engine — eliminating the gap between product development and market access.</p>
+        </div>
+        <div class="diff-card reveal reveal-delay-3 tilt-card">
+          <div class="diff-number">03</div>
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </div>
+          <h3>Ecosystem Ownership, Not Just Distribution</h3>
+          <p>We go beyond selling products — owning the diagnostics ecosystem end-to-end from lab integration and point-of-care deployment to data-driven decision support.</p>
+        </div>
+        <div class="diff-card reveal reveal-delay-4 tilt-card">
+          <div class="diff-number">04</div>
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>National-Scale Public Health Enablement</h3>
+          <p>Strategically aligned to support India's National Diagnostics Acceleration Platform — built to deliver at population scale powering public health programs, screening initiatives, and rapid response systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Wave Divider ====== -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,60 C360,0 1080,0 1440,60 L1440,0 L0,0 Z" fill="#f5fafa"/>
+    </svg>
+  </div>
+
+  <!-- ==================== PRODUCTS & SOLUTIONS ==================== -->
+  <section class="section ps-section" id="products">
+    <div class="container">
+      <div class="ps-header">
+        <span class="ps-tag">Products &amp; Solutions</span>
+        <h2 class="ps-title">From discovery to delivery,<br>powering every diagnostic need</h2>
+      </div>
+
+      <!-- Product Category Cards Row -->
+      <div class="ps-cards-row">
+        <a href="https://mylabglobal.com/global-programs/tb-program/" target="_blank" class="ps-card ps-card-white" data-product="0">
+          <div class="ps-card-inner">
+            <img src="assets/images/tb-program.png" alt="TB Program" class="ps-card-logo" />
+            <span class="ps-card-label">TB Program</span>
+          </div>
+        </a>
+        <a href="https://mylabglobal.com/diagnostic/molecular/blood-screening/" target="_blank" class="ps-card ps-card-red" data-product="1">
+          <div class="ps-card-inner">
+            <img src="assets/images/blood-screening.png" alt="Blood Screening" class="ps-card-logo" />
+            <span class="ps-card-label">Blood Screening</span>
+          </div>
+        </a>
+        <a href="https://mylabglobal.com/instrument/compact-xl/" target="_blank" class="ps-card ps-card-teal" data-product="2">
+          <div class="ps-card-inner">
+            <img src="assets/images/compact-xl.png" alt="Compact XL" class="ps-card-logo" />
+            <span class="ps-card-label">Compact XL&reg;</span>
+          </div>
+        </a>
+        <a href="https://mylabglobal.com/instrument/compact-dx/" target="_blank" class="ps-card ps-card-blue" data-product="3">
+          <div class="ps-card-inner">
+            <img src="assets/images/compact-dx.png" alt="Compact DX" class="ps-card-logo" />
+            <span class="ps-card-label">Compact DX&reg;</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Featured Product Spotlight -->
+      <div class="ps-spotlight" id="psSpotlight">
+        <div class="ps-spotlight-text">
+          <span class="ps-spotlight-badge">Featured Product</span>
+          <p class="ps-spotlight-quote">&ldquo;Our end-to-end TB program accelerates screening with Cy-Tb&trade;, detection with PathoDetect&reg; molecular assays, and prevention with the rBCG vaccine &mdash; delivering faster, more accurate, and cost-effective diagnostics at population scale.&rdquo;</p>
+          <a href="https://mylabglobal.com/global-programs/tb-program/" target="_blank" class="ps-spotlight-link">
+            Explore product <span class="ps-link-arrow">&rarr;</span>
+          </a>
+        </div>
+        <div class="ps-spotlight-visual">
+          <div class="ps-spotlight-img-wrap">
+            <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Advanced Diagnostics Lab" class="ps-spotlight-img" />
+            <div class="ps-spotlight-stats">
+              <div class="ps-stat">
+                <span class="ps-stat-label">Detection Accuracy</span>
+                <span class="ps-stat-value" data-count="99">0%</span>
+                <span class="ps-stat-sub">PathoDetect&reg; Molecular Assays</span>
+              </div>
+              <div class="ps-stat">
+                <span class="ps-stat-label">Sample Throughput</span>
+                <span class="ps-stat-value" data-count="32">0</span>
+                <span class="ps-stat-sub">Samples processed per batch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Detail Cards (scroll-triggered) -->
+      <div class="ps-details-grid">
+        <div class="ps-detail-card" data-speed="0.9">
+          <div class="ps-detail-number">01</div>
+          <div class="ps-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Tuberculosis Program</h3>
+          <p>End-to-end solutions from screening to prevention &mdash; accelerating India's fight against TB with world-class molecular diagnostics.</p>
+          <div class="ps-detail-tag">Global Programs</div>
+        </div>
+        <div class="ps-detail-card" data-speed="1.1">
+          <div class="ps-detail-number">02</div>
+          <div class="ps-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Blood Screening</h3>
+          <p>NATSpert&reg; nucleic acid testing for blood safety &mdash; highly sensitive detection of HIV, Hepatitis B &amp; C to ensure transfusion safety.</p>
+          <div class="ps-detail-tag">Molecular Diagnostics</div>
+        </div>
+        <div class="ps-detail-card" data-speed="0.95">
+          <div class="ps-detail-number">03</div>
+          <div class="ps-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3>Compact XL&reg;</h3>
+          <p>Sample-to-PCR ready automation &mdash; magnetic bead-based extraction processing up to 32 samples with zero cross-contamination.</p>
+          <div class="ps-detail-tag">Semi-Automated</div>
+        </div>
+        <div class="ps-detail-card" data-speed="1.05">
+          <div class="ps-detail-number">04</div>
+          <div class="ps-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Compact DX&reg;</h3>
+          <p>Complete walkaway sample-to-report automation &mdash; fully automated molecular diagnostics from input to final report.</p>
+          <div class="ps-detail-tag">Fully-Automated</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== IMAGE BANNER ==================== -->
+  <div class="image-banner">
+    <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=1600&q=80" alt="Diagnostic Technology" loading="lazy" />
+    <div class="image-banner-overlay">
+      <div class="container">
+        <h3>Powered by Science. Driven by <span>Purpose</span>.</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TEAM ==================== -->
+  <section class="section team-section" id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our People</span>
+        <h2 class="section-title">Leadership Team</h2>
+        <p class="section-desc">The combined leadership of both JV partners &mdash; bringing decades of diagnostics, healthcare, and technology experience to this venture.</p>
+      </div>
+
+      <div class="team-group">
+        <h3 class="team-group-title">
+          <span class="team-badge trivitron">Trivitron Healthcare</span>
+        </h3>
+        <div class="team-grid team-grid-2">
+          <div class="team-card team-card-photo reveal">
+            <div class="team-photo-wrap">
+              <div class="team-photo-ring"></div>
+              <img src="assets/images/gsk-velu.png" alt="Dr. GSK Velu" class="team-photo" />
+            </div>
+            <div class="team-info">
+              <h4>Dr. GSK Velu</h4>
+              <p class="team-role">Chairman & Managing Director</p>
+              <p class="team-org">Trivitron Healthcare</p>
+            </div>
+          </div>
+          <div class="team-card team-card-photo reveal">
+            <div class="team-photo-wrap">
+              <div class="team-photo-ring"></div>
+              <img src="assets/images/chandra-ganjoo.png" alt="Chandra Ganjoo" class="team-photo" />
+            </div>
+            <div class="team-info">
+              <h4>Chandra Ganjoo</h4>
+              <p class="team-role">Group CEO</p>
+              <p class="team-org">Trivitron Healthcare</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-group">
+        <h3 class="team-group-title">
+          <span class="team-badge mylab">Mylab Discovery Solutions</span>
+        </h3>
+        <div class="team-grid team-grid-4">
+          <div class="team-card team-card-photo reveal">
+            <div class="team-photo-wrap">
+              <div class="team-photo-ring"></div>
+              <img src="assets/images/hasmukh-rawal.png" alt="Hasmukh Rawal" class="team-photo" />
+            </div>
+            <div class="team-info">
+              <h4>Hasmukh Rawal</h4>
+              <p class="team-role">Director & Co-Founder</p>
+              <p class="team-org">Mylab Discovery Solutions</p>
+            </div>
+          </div>
+          <div class="team-card team-card-photo reveal">
+            <div class="team-photo-wrap">
+              <div class="team-photo-ring"></div>
+              <img src="assets/images/gautam-wankhede.png" alt="Gautam Wankhade" class="team-photo" />
+            </div>
+            <div class="team-info">
+              <h4>Gautam Wankhade</h4>
+              <p class="team-role">Leadership Team</p>
+              <p class="team-org">Mylab Discovery Solutions</p>
+            </div>
+          </div>
+          <div class="team-card team-card-photo reveal">
+            <div class="team-photo-wrap">
+              <div class="team-photo-ring"></div>
+              <img src="assets/images/rahul-patil.png" alt="Rahul Patil" class="team-photo" />
+            </div>
+            <div class="team-info">
+              <h4>Rahul Patil</h4>
+              <p class="team-role">Leadership Team</p>
+              <p class="team-org">Mylab Discovery Solutions</p>
+            </div>
+          </div>
+          <div class="team-card team-card-photo reveal">
+            <div class="team-photo-wrap">
+              <div class="team-photo-ring"></div>
+              <img src="assets/images/debarshi-dey.png" alt="Debarshi Dey" class="team-photo" />
+            </div>
+            <div class="team-info">
+              <h4>Debarshi Dey</h4>
+              <p class="team-role">Leadership Team</p>
+              <p class="team-org">Mylab Discovery Solutions</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA / CONTACT ==================== -->
+  <section class="section cta-section" id="contact">
+    <div class="cta-bg-glow glow-1"></div>
+    <div class="cta-bg-glow glow-2"></div>
+    <div class="container">
+      <div class="cta-content reveal">
+        <h2>Ready to Transform Diagnostics Together?</h2>
+        <p>Partner with India's most integrated diagnostics joint venture. Reach out to explore how we can power your diagnostics needs at scale.</p>
+        <div class="cta-actions">
+          <a href="mailto:info@mylabtrivitron.com" class="btn btn-white">Get In Touch <span class="btn-icon">&rarr;</span></a>
+          <a href="https://mylabglobal.com/" target="_blank" class="btn btn-outline-white">Visit Mylab Global <span class="btn-icon">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo.png" alt="Mylab Trivitron Logo" class="footer-logo" />
+          <p>Mylab Trivitron Next Generation Technologies Pvt. Ltd. &mdash; A Joint Venture between Mylab Discovery Solutions &amp; Trivitron Healthcare. India's Diagnostics Transformation Platform.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">The Joint Venture</a></li>
+            <li><a href="#vision">Vision & Mission</a></li>
+            <li><a href="#differentiators">Why Us</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#team">Leadership</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>JV Partners</h4>
+          <ul>
+            <li><a href="https://mylabglobal.com/" target="_blank">Mylab Discovery Solutions</a></li>
+            <li><a href="https://www.trivitron.com/" target="_blank">Trivitron Healthcare</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="https://mylabglobal.com/global-programs/tb-program/" target="_blank">Tuberculosis Program</a></li>
+            <li><a href="https://mylabglobal.com/diagnostic/molecular/blood-screening/" target="_blank">Blood Screening</a></li>
+            <li><a href="https://mylabglobal.com/instrument/compact-xl/" target="_blank">Compact XL&reg;</a></li>
+            <li><a href="https://mylabglobal.com/instrument/compact-dx/" target="_blank">Compact DX&reg;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Mylab Trivitron Next Generation Technologies Pvt. Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
