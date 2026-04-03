@@ -149,15 +149,26 @@ if (menuBtn && mobileMenu) {
   let menuOpen = false;
   const spans = menuBtn.querySelectorAll('span');
 
+  let savedScrollY = 0;
+
   function setMenuState(open) {
     menuOpen = open;
     mobileMenu.classList.toggle('is-open', open);
-    document.body.classList.toggle('has-mobile-menu-open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
-    if (open) lenis.stop();
-    else lenis.start();
+
+    if (open) {
+      savedScrollY = window.scrollY || lenis.scroll;
+      document.body.classList.add('has-mobile-menu-open');
+      document.body.style.top = `-${savedScrollY}px`;
+      lenis.stop();
+    } else {
+      document.body.classList.remove('has-mobile-menu-open');
+      document.body.style.top = '';
+      lenis.start();
+      window.scrollTo(0, savedScrollY);
+    }
 
     if (open) {
       gsap.to(spans[0], { rotation: 45, y: 4, duration: 0.3 });
@@ -1103,6 +1114,11 @@ function initDiffPremiumSlider() {
     tab.addEventListener('click', () => {
       stopAutoplay();
       goTo(i);
+      if (compactMode) {
+        requestAnimationFrame(() => {
+          tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+      }
     });
   });
 
@@ -1516,6 +1532,33 @@ function initSmoothAnchors() {
   });
 }
 
+// ─── Orientation change → refresh layout ─────────────
+function initOrientationHandler() {
+  let prevWidth = window.innerWidth;
+  let debounceTimer = null;
+
+  function onResize() {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      const newWidth = window.innerWidth;
+      if (Math.abs(newWidth - prevWidth) > 50) {
+        prevWidth = newWidth;
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }
+    }, 200);
+  }
+
+  window.addEventListener('resize', onResize, { passive: true });
+
+  if ('orientation' in screen) {
+    screen.orientation.addEventListener('change', () => {
+      setTimeout(() => {
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }, 350);
+    });
+  }
+}
+
 // ─── Initialize Everything ──────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   initSecurityRuntimeAudit('run1');
@@ -1538,5 +1581,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSolutionShowcaseAmbience();
   initDiffShowcaseAmbience();
   initSmoothAnchors();
+  initOrientationHandler();
   requestAnimationFrame(() => ScrollTrigger.refresh());
 });

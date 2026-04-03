@@ -571,7 +571,7 @@ img {
 }
 
 .hero .hero__headline {
-  color: #f0f7ff;
+  color: #ffffff;
   text-shadow:
     0 1px 3px rgba(0, 0, 0, 0.45),
     0 3px 16px rgba(0, 0, 0, 0.32),
@@ -579,21 +579,11 @@ img {
 }
 
 .hero .hero__headline-accent {
-  color: color-mix(in srgb, var(--teal) 93%, #114845 7%);
+  color: var(--hero-accent);
   text-shadow:
+    0 0 28px var(--hero-accent-glow),
     0 1px 3px rgba(0, 0, 0, 0.45),
-    0 3px 14px rgba(0, 0, 0, 0.35),
-    0 0 26px color-mix(in srgb, var(--teal) 48%, transparent);
-}
-
-.hero .hero__headline-accent::after {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--teal) 88%, transparent),
-    rgba(54, 184, 255, 0.92) 55%,
-    color-mix(in srgb, var(--teal) 62%, #fff 38%)
-  );
-  box-shadow: 0 0 22px color-mix(in srgb, var(--teal) 38%, transparent);
+    0 3px 16px rgba(0, 0, 0, 0.32);
 }
 
 .hero .hero__lede {
@@ -747,51 +737,6 @@ img {
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-.hero__headline-accent {
-  position: relative;
-  font-weight: 800;
-  letter-spacing: -0.024em;
-  color: color-mix(in srgb, var(--teal) 88%, #0a2827 12%);
-  text-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.6),
-    0 3px 16px rgba(0, 0, 0, 0.42),
-    0 0 18px color-mix(in srgb, var(--teal) 32%, transparent);
-}
-
-.hero__headline-accent::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.06em;
-  width: 100%;
-  height: max(2px, 0.05em);
-  border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--teal) 85%, transparent),
-    rgba(25, 134, 194, 0.75) 55%,
-    color-mix(in srgb, var(--teal) 70%, #fff 30%)
-  );
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: -1;
-  box-shadow: 0 0 18px color-mix(in srgb, var(--teal) 28%, transparent);
-}
-
-.hero__slide.is-active .hero__headline-accent::after {
-  transform: scaleX(1);
-  transform-origin: 0 50%;
-}
-
-.hero__slide:not(.is-active) .hero__headline-accent::after {
-  transform: scaleX(0);
-  transform-origin: 100% 50%;
-  transition-duration: 0.5s;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.8, 1);
-}
-
 .hero__lede {
   font-family: var(--font-body), sans-serif;
   font-size: clamp(1.125rem, 1.25vw, 1.375rem);
@@ -901,16 +846,6 @@ img {
     pointer-events: auto;
   }
 
-  .hero__headline-accent::after {
-    transition: none;
-    transform: scaleX(1);
-    transform-origin: 0 50%;
-  }
-
-  .hero__slide:not(.is-active) .hero__headline-accent::after {
-    transform: scaleX(0);
-  }
-
   .hero__slides > .hero__slide:nth-child(2) {
     display: none;
   }
@@ -996,16 +931,6 @@ img {
   color: var(--text-muted);
   line-height: 1.3;
   white-space: nowrap;
-}
-
-.hero__trusted-logo-accent {
-  color: var(--text);
-  -webkit-text-fill-color: var(--text);
-  opacity: 1;
-}
-
-.hero__trusted-logo-item:has(.hero__trusted-logo-accent) {
-  opacity: 0.85;
 }
 
 @media (max-width: 768px) {
@@ -3502,16 +3427,13 @@ img {
     position: relative;
     inset: auto;
     min-height: 0;
-    padding: 2.5rem 1.25rem 2.75rem;
+    /* Extra bottom space so tall cards don’t sit under the absolute wave SVG */
+    padding: 2.5rem 1.25rem calc(2.75rem + clamp(52px, 14vw, 92px));
     pointer-events: auto;
   }
 
   .about-scene--leadership {
-    padding: 2rem 1rem 2.5rem;
-  }
-
-  .about-scene__divider {
-    display: none;
+    padding: 2rem 1rem calc(2.5rem + clamp(52px, 14vw, 92px));
   }
 
   .about-scene__bg-inner {
@@ -3526,6 +3448,36 @@ img {
   .about-scene__content {
     width: 100%;
     max-width: 100%;
+    pointer-events: auto;
+    z-index: 8;
+  }
+
+  .about-scene__divider {
+    display: block;
+    height: clamp(52px, 14vw, 92px);
+    bottom: -1px;
+    z-index: 3;
+  }
+
+  [data-scene-card],
+  [data-scene-pill],
+  [data-scene-headline],
+  [data-scene-bullet],
+  [data-scene-visual],
+  [data-scene-lead-card],
+  [data-scene-lead-group] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .team__card--lead {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .team__group {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -6014,6 +5966,142 @@ img {
   }
 }
 
+/* ─── Key Differentiators: full mobile fix (≤ 768px) ── */
+@media (max-width: 768px) {
+  .diff-pillars__tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .diff-pillars__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .diff-pillars__pill {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+
+  .diff-pillars__stage {
+    min-height: 0 !important;
+  }
+
+  .diff-pillars__mock-modal {
+    max-width: 100%;
+    margin-right: 0;
+    margin-top: -1rem;
+  }
+
+  .diff-showcase--nexus-pillars .diff-pillars__mock.diff-window__browser {
+    min-height: 0;
+  }
+
+  .diff-pillars__mock-inner {
+    min-height: 0;
+  }
+
+  .diff-pillars__mock-table-head {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .diff-pillars__mock-table-head span:nth-child(n+3) {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .diff-showcase.diff-showcase--nexus-pillars {
+    padding: 1.5rem 0.65rem 1.75rem !important;
+  }
+
+  .diff-showcase__shell.diff-showcase__pillars-shell {
+    padding: 0.55rem;
+    border-radius: 18px;
+  }
+
+  .diff-showcase__heading--nexus {
+    font-size: 1.45rem;
+  }
+
+  .diff-pillars__pill {
+    padding: 0.44rem 0.72rem;
+    font-size: 0.66rem;
+  }
+
+  .diff-pillars__grid {
+    gap: 1rem;
+  }
+
+  .diff-pillars__badge {
+    font-size: 0.6rem;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .diff-pillars__title {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .diff-pillars__desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .diff-pillars__mock-table {
+    padding: 0.65rem;
+  }
+
+  .diff-pillars__mock-table-head {
+    font-size: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .diff-pillars__mock-row {
+    height: 8px;
+    margin-bottom: 0.35rem;
+  }
+
+  .diff-pillars__mock-modal {
+    padding: 0.7rem 0.75rem;
+    border-radius: 10px;
+    margin-top: -0.65rem;
+  }
+
+  .diff-pillars__mock-modal-title {
+    font-size: 0.72rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .diff-pillars__mock-section {
+    margin-bottom: 0.45rem;
+  }
+
+  .diff-pillars__mock-label {
+    font-size: 0.52rem;
+    margin-bottom: 0.18rem;
+  }
+
+  .diff-pillars__mock-text {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .diff-pillars__mock-strip {
+    height: 6px;
+    border-radius: 0 10px 10px 10px;
+  }
+
+  .diff-pillars__progress-track {
+    height: 2px;
+  }
+}
+
 /* ─── Team (legacy grid — leadership lives in about-cinematic) ─ */
 .team__grid {
   display: grid;
@@ -8061,21 +8149,46 @@ img {
   }
 
   .diff-showcase.diff-showcase--nexus-pillars {
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
+    padding: 1.25rem 0.5rem 1.5rem !important;
+  }
+
+  .diff-showcase__shell.diff-showcase__pillars-shell {
+    padding: 0.45rem;
+    border-radius: 16px;
+  }
+
+  .diff-showcase__heading--nexus {
+    font-size: 1.3rem;
   }
 
   .diff-pillars__pill {
-    padding: 0.45rem 0.7rem;
-    font-size: 0.65rem;
+    padding: 0.4rem 0.62rem;
+    font-size: 0.62rem;
   }
 
   .diff-pillars__title {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
   }
 
   .diff-pillars__desc {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .diff-pillars__mock-modal {
+    padding: 0.6rem 0.65rem;
+  }
+
+  .diff-pillars__mock-modal-title {
+    font-size: 0.68rem;
+  }
+
+  .diff-pillars__mock-text {
+    font-size: 0.65rem;
+  }
+
+  .diff-pillars__mock-label {
+    font-size: 0.48rem;
   }
 
   .about-scene {
@@ -8198,5 +8311,809 @@ img {
   .mobile-menu__link {
     font-size: 0.95rem;
     padding: 0.55rem 0.1rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ENHANCED MOBILE OPTIMISATION — v2
+   Comprehensive pass for touch UX, performance, readability,
+   spacing, and visual polish on phones and small tablets.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── 1. Global mobile performance + touch UX ────────── */
+@media (max-width: 768px) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .diff-nexus-bg__ring,
+  .diff-nexus-bg__line,
+  .diff-nexus-bg__cross,
+  .diff-nexus-bg__dot {
+    display: none;
+  }
+
+  .solution-showcase__mesh {
+    display: none;
+  }
+
+  .contact-footer-band__mesh {
+    display: none;
+  }
+
+  .footer-seam__particles {
+    display: none;
+  }
+
+  .about-scene__bg-ornaments {
+    display: none;
+  }
+
+  .about-scene__bg-mesh {
+    opacity: 0.3;
+  }
+
+  img {
+    content-visibility: auto;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  a,
+  button,
+  [role="tab"],
+  .nav__menu-btn,
+  .floating-footer__social-btn,
+  .floating-footer__legal a,
+  .floating-footer__nav a,
+  .mobile-menu__link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .floating-footer__social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ─── 2. Hero: better vertical rhythm + CTA prominence ── */
+@media (max-width: 768px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .hero__layout {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__slide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__headline {
+    text-wrap: balance;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  .hero__lede {
+    text-wrap: pretty;
+  }
+
+  .hero__cta--primary {
+    margin-top: 1.25rem;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow:
+      0 6px 20px rgba(0, 174, 169, 0.35),
+      0 2px 6px rgba(0, 0, 0, 0.12);
+    letter-spacing: 0.01em;
+  }
+
+  .hero__cta--primary:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(0, 174, 169, 0.3);
+  }
+
+  .hero__slides-nav {
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  .hero__slides-dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    min-height: 10px;
+    border-radius: 50%;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .hero__slides-dot::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero__slides-dot.is-active {
+    transform: scale(1.25);
+  }
+}
+
+/* ─── 3. Trusted strip: horizontal scroll with fade + readable ── */
+@media (max-width: 520px) {
+  .hero__trusted {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 1rem 0.85rem;
+  }
+
+  .hero__trusted-logos {
+    gap: 1.25rem;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
+    padding: 0.35rem 0.5rem;
+  }
+
+  .hero__trusted-logo-item {
+    opacity: 0.7;
+  }
+
+  .hero__trusted-logo-text {
+    font-size: 0.7rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ─── 4. Nav + mobile menu polish ────────────────────── */
+@media (max-width: 768px) {
+  .nav {
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .nav__menu-btn {
+    border-radius: 12px;
+    transition: background 0.2s ease;
+  }
+
+  .nav__menu-btn:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .mobile-menu {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .mobile-menu__inner {
+    gap: clamp(0.25rem, 1.5vh, 0.65rem);
+  }
+
+  .mobile-menu__link {
+    border-radius: 12px;
+    transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    padding: 0.85rem 0.65rem;
+    font-weight: 600;
+  }
+
+  .mobile-menu__link:active {
+    transform: scale(0.98);
+  }
+
+  .mobile-menu__link-row {
+    gap: 0.5rem;
+    border-bottom: none;
+  }
+
+  .mobile-menu__link-row .mobile-menu__link--half {
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    background: rgba(15, 23, 42, 0.02);
+  }
+}
+
+/* ─── 5. News banner: tighter mobile layout ─────────── */
+@media (max-width: 768px) {
+  .news-banner {
+    border-radius: 0;
+  }
+
+  .news-banner__inner {
+    padding: 0.6rem 1rem;
+  }
+
+  .news-banner__pill {
+    font-size: 0.58rem;
+    padding: 0.22rem 0.55rem;
+  }
+
+  .news-banner__headline {
+    font-size: clamp(0.72rem, 2.8vw, 0.88rem);
+  }
+
+  .news-banner__ticker {
+    height: 22px;
+  }
+
+  .news-banner__tick {
+    font-size: 0.62rem;
+  }
+
+  .news-banner__cta-label {
+    font-size: 0.72rem;
+  }
+}
+
+/* ─── 6. Product showcase: scroll hint + refined mobile cards ── */
+@media (max-width: 768px) {
+  .solution-showcase__tabbar::after {
+    content: "";
+    flex: 0 0 0.75rem;
+  }
+
+  .solution-showcase__tab {
+    min-width: min(152px, 40vw);
+    min-height: clamp(3.75rem, 9vw, 5rem);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .solution-showcase__tab--active {
+    min-height: clamp(4rem, 10vw, 5.5rem);
+  }
+
+  .solution-showcase__tab-label {
+    font-size: clamp(0.78rem, 2.8vw, 0.92rem);
+  }
+
+  .solution-showcase__visual {
+    order: -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .solution-showcase__photo {
+    border-radius: 16px;
+    min-height: 200px;
+    aspect-ratio: 4/3;
+  }
+
+  .product-showcase__cta {
+    padding: 0.85rem 1.5rem;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    box-shadow:
+      0 6px 18px rgba(0, 168, 181, 0.28),
+      0 2px 6px rgba(25, 134, 194, 0.15);
+  }
+
+  .product-showcase__cta:active {
+    transform: scale(0.97);
+  }
+
+  .product-showcase__desc {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .solution-showcase__tab {
+    min-width: min(130px, 36vw);
+  }
+
+  .solution-showcase__card {
+    border-radius: 22px;
+  }
+}
+
+/* ─── 7. Differentiators: improved mobile pill tabs + cards ── */
+@media (max-width: 768px) {
+  .diff-pillars__toolbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .diff-pillars__progress-track {
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    order: 2;
+  }
+
+  .diff-pillars__tabs {
+    padding: 0.35rem 0.5rem 0.35rem 0;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .diff-pillars__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .diff-pillars__pill {
+    font-size: 0.75rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .diff-pillars__pill.is-active {
+    box-shadow: 0 2px 12px rgba(0, 174, 169, 0.2);
+  }
+
+  .diff-pillars__grid {
+    gap: 1.25rem;
+  }
+
+  .diff-pillars__copy {
+    text-align: left;
+  }
+
+  .diff-pillars__badge {
+    margin-bottom: 0.5rem;
+  }
+
+  .diff-pillars__title {
+    margin-bottom: 0.55rem;
+  }
+
+  .diff-pillars__mock {
+    margin-top: 0.5rem;
+    overflow: hidden;
+  }
+
+  .diff-pillars__mock-inner {
+    gap: 0;
+    min-height: 0;
+  }
+
+  .diff-pillars__mock-table-head span {
+    font-size: 0.58rem;
+  }
+
+  .diff-pillars__mock-row {
+    height: 10px;
+    margin-bottom: 0.4rem;
+  }
+
+  .diff-pillars__mock-modal {
+    max-width: 100%;
+    margin-right: 0;
+    margin-top: -1rem;
+    border-radius: 12px;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .diff-pillars__mock-modal-title {
+    margin-bottom: 0.55rem;
+  }
+}
+
+/* ─── 8. About scenes: tighter mobile stack + visuals ── */
+@media (max-width: 768px) {
+  .about-scene__card-grid--partnership {
+    gap: 1.25rem;
+  }
+
+  .about-scene__visual--partnership {
+    border-radius: 20px;
+    overflow: hidden;
+    max-height: 260px;
+  }
+
+  .about-scene__visual-frame {
+    aspect-ratio: 16/10;
+    overflow: hidden;
+  }
+
+  .about-scene__visual-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-scene__bullets {
+    padding-left: 0;
+  }
+
+  .about-scene__bullets li {
+    position: relative;
+    padding-left: 1.1rem;
+    line-height: 1.55;
+  }
+
+  .about-scene__bullets li::before {
+    left: 0;
+    top: 0.45em;
+    width: 5px;
+    height: 5px;
+  }
+
+  .about-scene__vm-pair {
+    gap: 1.5rem;
+  }
+
+  .about-scene__vm-text {
+    border-left: 3px solid rgba(0, 174, 169, 0.3);
+    padding-left: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-scene__vm-text--mission {
+    border-left-color: rgba(25, 134, 194, 0.3);
+  }
+}
+
+/* ─── 9. Leadership cards: better grid + touch area ──── */
+@media (max-width: 768px) {
+  .about-scene__lead-mosaic--stagger {
+    gap: 0.65rem;
+  }
+
+  .team__card--about.team__card--lead {
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .team__card--about.team__card--lead .team__card-skin,
+  .team__card--about.team__card--lead .team__card-skin--flip {
+    min-height: 0;
+    align-items: center;
+  }
+
+  .team__card-photo-frame {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .team__card-photo-frame img {
+    border-radius: 14px;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-scene__lead-mosaic--stagger {
+    gap: 0.75rem;
+  }
+
+  .team__card--about.team__card--lead .team__card-skin,
+  .team__card--about.team__card--lead .team__card-skin--flip {
+    flex-direction: row;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    align-items: center;
+  }
+
+  .team__card--about.team__card--lead .team__card-skin--flip {
+    flex-direction: row-reverse;
+  }
+
+  .about-scene--leadership .team__card-photo-frame {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .about-scene--leadership .team__card-photo-frame img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .team__card--about.team__card--lead .team__card-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .team__card--about.team__card--lead .team__card-info h4 {
+    font-size: 0.92rem;
+    margin-bottom: 0.12rem;
+  }
+
+  .team__card--about.team__card--lead .team__card-role {
+    font-size: 0.65rem;
+  }
+}
+
+/* ─── 10. Contact: refined mobile form + panels ───────── */
+@media (max-width: 768px) {
+  .floating-contact__grid {
+    gap: 1rem;
+  }
+
+  .floating-contact__cta-block {
+    margin-bottom: 0.5rem;
+  }
+
+  .floating-contact__eyebrow {
+    font-size: 0.68rem;
+  }
+
+  .floating-contact__panel--mylabs {
+    border-radius: 28px;
+  }
+
+  .floating-contact__panel--digital {
+    padding: 1.5rem 1.25rem;
+    border-radius: 28px;
+    text-align: left;
+    align-self: stretch;
+  }
+
+  .floating-contact__brand-lockup--digital {
+    margin-bottom: 0.65rem;
+  }
+
+  .floating-contact .form__group--light {
+    margin-bottom: 0.25rem;
+  }
+
+  .floating-contact .form__group--light label {
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+
+  .floating-contact .form__group--light input,
+  .floating-contact .form__group--light textarea {
+    border-radius: 14px;
+    padding: 0.8rem 1rem;
+    font-size: 16px;
+    line-height: 1.5;
+    border: 1.5px solid rgba(90, 70, 140, 0.12);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .floating-contact .form__group--light input:focus,
+  .floating-contact .form__group--light textarea:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(0, 174, 169, 0.1);
+    outline: none;
+  }
+
+  .floating-contact .form__group--light textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  .floating-contact__submit,
+  .floating-contact .contact__submit {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .floating-contact__submit:active,
+  .floating-contact .contact__submit:active {
+    transform: scale(0.97);
+  }
+
+  .floating-contact__contact-pill {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    text-align: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .floating-contact__contact-pill:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ─── 11. Footer: cleaner mobile columns + DNA helix ── */
+@media (max-width: 768px) {
+  .footer-seam {
+    height: 56px;
+    overflow: hidden;
+  }
+
+  .footer-seam__svg-wrap {
+    opacity: 0.5;
+  }
+
+  .floating-footer__inner {
+    padding-top: 2rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .floating-footer__col--brand {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 0;
+  }
+
+  .floating-footer__social {
+    margin-top: 0.85rem;
+    gap: 0.65rem;
+  }
+
+  .floating-footer__col {
+    padding: 0;
+  }
+
+  .floating-footer__heading {
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.68rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .floating-footer__nav a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 0.86rem;
+    padding: 0.15rem 0;
+  }
+
+  .floating-footer__bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 0.5rem;
+  }
+
+  .floating-footer__legal {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-seam {
+    height: 40px;
+  }
+
+  .floating-footer__social {
+    flex-wrap: wrap;
+  }
+}
+
+/* ─── 12. Scroll-driven micro-interactions for mobile ── */
+@media (max-width: 768px) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .solution-showcase__tab:active,
+  .diff-pillars__pill:active {
+    transform: scale(0.96);
+    transition: transform 0.1s ease;
+  }
+
+  .floating-footer__social-btn:active {
+    transform: scale(0.9);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* ─── 13. Prevent text orphans on mobile ────────────── */
+@media (max-width: 768px) {
+  .solution-showcase__title,
+  .diff-showcase__heading--nexus,
+  .about-scene__headline,
+  .floating-contact__cta-headline,
+  .floating-contact__panel-title {
+    text-wrap: balance;
+  }
+
+  .solution-showcase__subtitle,
+  .product-showcase__desc,
+  .diff-pillars__desc,
+  .about-scene__lead,
+  .floating-contact__section-copy,
+  .floating-contact__panel-lead {
+    text-wrap: pretty;
+  }
+}
+
+/* ─── 14. Better focus indicators for mobile a11y ───── */
+@media (max-width: 768px) {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .solution-showcase__tab:focus-visible,
+  .diff-pillars__pill:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* ─── 15. Smooth overscroll + pull-to-refresh prevention ── */
+@media (max-width: 768px) {
+  body.has-mobile-menu-open {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+  }
+
+  .mobile-menu.is-open .mobile-menu__inner {
+    overscroll-behavior: contain;
+  }
+
+  .solution-showcase__tabbar,
+  .diff-pillars__tabs,
+  .hero__trusted-logos {
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+  }
+}
+
+/* ─── 16. Dark-mode-aware system status bar ─────────── */
+@media (max-width: 768px) {
+  .preloader {
+    padding-top: max(2rem, env(safe-area-inset-top, 0px));
+  }
+
+  .preloader__logo-img {
+    width: 64px;
+  }
+
+  .preloader__bar {
+    width: min(240px, 60vw);
+  }
+
+  .preloader__counter {
+    font-size: 0.88rem;
+  }
+}
+
+/* ─── 17. Print: hide non-essential on mobile print ──── */
+@media print {
+  .nav-outer,
+  .mobile-menu,
+  .preloader,
+  .cursor,
+  .cursor-trail,
+  .news-banner,
+  .footer-seam,
+  .diff-nexus-bg,
+  .solution-showcase__bg,
+  .contact-footer-band__bg,
+  .about-scene__bg-ornaments {
+    display: none !important;
   }
 }
